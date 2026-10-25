@@ -1,0 +1,107 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Talk Checklist: LLMs → Agents → Harness → Hermes</title><meta name="description" content="Speaker checklist for a talk that walks from large language models to AI agents, agent harnesses, terminal UIs and Hermes."><link rel="canonical" href="https://sites.deeka.work/plans/hermes-session-checklist/"><style>*{box-sizing:border-box}body{margin:0;background:#faf9f4;color:#17241f;font:15px/1.55 system-ui,sans-serif}
+header{background:#105b49;color:white;padding:64px 5%}h1{font:700 clamp(34px,6vw,66px)/1.05 Georgia;margin:.1em 0;max-width:960px}
+header p{max-width:780px;font-size:18px}.eyebrow{letter-spacing:.1em;font-size:12px;text-transform:uppercase}
+main{width:min(1160px,92%);margin:auto}section{padding:42px 0;border-bottom:1px solid #e3e8e5}
+h2{font:700 34px Georgia;margin:0 0 14px;scroll-margin-top:20px}
+nav{display:flex;flex-wrap:wrap;gap:10px;padding:20px 0}nav a,.button{background:#105b49;color:#fff;padding:9px 13px;border:0;border-radius:7px;text-decoration:none;font:inherit;cursor:pointer}
+.checklist{list-style:none;padding:0}.checklist .checklist{padding-left:31px}.checklist li{margin:12px 0}.checklist label{display:flex;gap:12px;align-items:flex-start;cursor:pointer}.checklist input{margin-top:3px;flex-shrink:0;accent-color:#105b49;width:19px;height:19px}.checklist input:checked+span{opacity:.65;text-decoration:line-through}
+.progress{font-weight:700;color:#105b49}.check-tools{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-top:20px}
+footer{padding:30px 5%;color:#67736f;font-size:14px}footer a{color:#105b49}
+@media(max-width:700px){header{padding-top:45px}}
+@media print{nav,.check-tools button{display:none}header{background:#fff;color:#17241f;padding:20px 0}main{width:100%}section{padding:18px 0}h1{font-size:30px}}
+</style></head><body>
+<header>
+<div class="eyebrow">Talk checklist · Speaker prep</div>
+<h1>LLMs → Agents → Harness → Hermes</h1>
+<p>Tick each point as you cover it. Ticks are saved in this browser.</p>
+</header>
+<main>
+<div class="check-tools"><span id="progress" class="progress" role="status" aria-live="polite"></span><button class="button" id="reset" type="button">Reset ticks</button><button class="button" id="print" type="button">Print / save PDF</button></div>
+<nav aria-label="Talk sections"><a href="#llms">1. LLMs</a><a href="#basics">2. Model basics</a><a href="#agents">3. AI agents</a><a href="#harness">4. Agent harness</a><a href="#hermes">5. TUI &amp; Hermes</a></nav>
+
+<section id="llms">
+<h2>1. Large language models (LLMs)</h2>
+<ul class="checklist">
+<li><label><input type="checkbox"><span>Explain what a transformer is</span></label></li>
+<li><label><input type="checkbox"><span>Explain how an LLM works by predicting the next token</span></label></li>
+<li><label><input type="checkbox"><span>Explain what weights are in an LLM</span></label></li>
+<li><label><input type="checkbox"><span>Cover model types:</span></label>
+<ul class="checklist">
+<li><label><input type="checkbox"><span>Frontier models</span></label></li>
+<li><label><input type="checkbox"><span>Everyday models</span></label></li>
+<li><label><input type="checkbox"><span>Open-source models</span></label></li>
+</ul></li>
+<li><label><input type="checkbox"><span>Show how people can run open-source models on their own machine, with no cost for external providers</span></label></li>
+</ul>
+</section>
+
+<section id="basics">
+<h2>2. Model basics</h2>
+<ul class="checklist">
+<li><label><input type="checkbox"><span>Explain what a token is</span></label>
+<ul class="checklist">
+<li><label><input type="checkbox"><span>Give an example with a tokenizer</span></label></li>
+</ul></li>
+<li><label><input type="checkbox"><span>Explain what a context window is</span></label>
+<ul class="checklist">
+<li><label><input type="checkbox"><span>Short context window</span></label></li>
+<li><label><input type="checkbox"><span>Long context window</span></label></li>
+</ul></li>
+<li><label><input type="checkbox"><span>Give scenarios that need a long context window</span></label></li>
+<li><label><input type="checkbox"><span>Explain the advantage of a long context window</span></label></li>
+<li><label><input type="checkbox"><span>Explain how cost differs between short and long context windows</span></label></li>
+<li><label><input type="checkbox"><span>Explain why input tokens and output tokens have different prices</span></label></li>
+</ul>
+</section>
+
+<section id="agents">
+<h2>3. AI agents</h2>
+<ul class="checklist">
+<li><label><input type="checkbox"><span>Explain how an agent works together with the model and its tools</span></label></li>
+<li><label><input type="checkbox"><span>Explain why an agent needs tools</span></label></li>
+<li><label><input type="checkbox"><span>Explain how an agent uses tools based on instructions from the model</span></label></li>
+<li><label><input type="checkbox"><span>Explain what a tool call is</span></label></li>
+<li><label><input type="checkbox"><span>Walk through a small example: creating a website</span></label>
+<ul class="checklist">
+<li><label><input type="checkbox"><span>Agent sends a request to the model</span></label></li>
+<li><label><input type="checkbox"><span>Model tells the agent which tool to use</span></label></li>
+<li><label><input type="checkbox"><span>Agent makes the tool call</span></label></li>
+<li><label><input type="checkbox"><span>Agent sends the result back to the model</span></label></li>
+</ul></li>
+</ul>
+</section>
+
+<section id="harness">
+<h2>4. Agent harness</h2>
+<ul class="checklist">
+<li><label><input type="checkbox"><span>Show that LLM + model + agent are grouped together inside a harness</span></label></li>
+<li><label><input type="checkbox"><span>Explain what a harness is</span></label></li>
+<li><label><input type="checkbox"><span>Explain how a harness is different from an agent</span></label></li>
+<li><label><input type="checkbox"><span>List the extra capabilities a harness gives an agent:</span></label>
+<ul class="checklist">
+<li><label><input type="checkbox"><span>Tool calling</span></label></li>
+<li><label><input type="checkbox"><span>Skills</span></label></li>
+<li><label><input type="checkbox"><span>Memory</span></label></li>
+<li><label><input type="checkbox"><span>Execution</span></label></li>
+</ul></li>
+<li><label><input type="checkbox"><span>Explain how the harness handles memory</span></label></li>
+<li><label><input type="checkbox"><span>Explain how the harness handles skills</span></label></li>
+<li><label><input type="checkbox"><span>Explain what a skill is</span></label></li>
+<li><label><input type="checkbox"><span>Show how to create a skill</span></label></li>
+</ul>
+</section>
+
+<section id="hermes">
+<h2>5. Terminal-based UI and Hermes</h2>
+<ul class="checklist">
+<li><label><input type="checkbox"><span>Explain what a terminal-based user interface (TUI) is for a harness</span></label></li>
+<li><label><input type="checkbox"><span>Compare a TUI with a graphical user interface (GUI)</span></label></li>
+<li><label><input type="checkbox"><span>Introduce Hermes as one example of a TUI-based harness</span></label></li>
+<li><label><input type="checkbox"><span>Start the Hermes section from here</span></label></li>
+</ul>
+</section>
+</main>
+<footer><a href="/plans/">← all plans</a></footer>
+<script>
+(() => {const boxes=[...document.querySelectorAll('.checklist input')];boxes.forEach((b,i)=>b.id='c'+i);const key='hermes-session-checklist-v1';let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){};boxes.forEach(b=>b.checked=!!saved[b.id]);function update(){document.getElementById('progress').textContent=boxes.filter(b=>b.checked).length+' / '+boxes.length+' points covered';try{localStorage.setItem(key,JSON.stringify(Object.fromEntries(boxes.map(b=>[b.id,b.checked]))))}catch(e){}}boxes.forEach(b=>b.addEventListener('change',update));document.getElementById('reset').addEventListener('click',()=>{boxes.forEach(b=>b.checked=false);update()});document.getElementById('print').addEventListener('click',()=>window.print());update()})();
+</script></body></html>
