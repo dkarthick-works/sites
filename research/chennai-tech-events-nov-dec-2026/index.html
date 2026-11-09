@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chennai Tech Events — Nov &amp; Dec 2026</title>
+<meta name="description" content="Verified tech meetups, workshops, hackathons and conferences in Chennai for November and December 2026.">
+<style>
+  :root {
+    --bg: #f7f8f6;
+    --card: #ffffff;
+    --ink: #15201b;
+    --muted: #5b6b63;
+    --line: #d8e0db;
+    --accent: #0f6b4c;
+    --accent-soft: #e6f4ee;
+    --best: #1a5f9e;
+    --best-soft: #e8f1fa;
+    --chip: #eef2f0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font: 16px/1.55 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+  }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 28px 16px 64px; }
+  h1 { font-size: 1.65rem; line-height: 1.25; margin: 0 0 8px; }
+  .lede { color: var(--muted); margin: 0 0 20px; }
+  .meta {
+    display: flex; flex-wrap: wrap; gap: 8px 12px;
+    align-items: center; margin-bottom: 18px;
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--chip); color: var(--muted);
+    border-radius: 999px; padding: 4px 10px; font-size: 0.85rem;
+  }
+  .filters {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin: 0 0 18px; position: sticky; top: 0; z-index: 2;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(6px); padding: 10px 0;
+  }
+  .filters button {
+    border: 1px solid var(--line); background: var(--card);
+    color: var(--ink); border-radius: 999px; padding: 7px 14px;
+    font: inherit; cursor: pointer;
+  }
+  .filters button[aria-pressed="true"] {
+    background: var(--accent); border-color: var(--accent); color: #fff;
+  }
+  .count { color: var(--muted); font-size: 0.9rem; margin: 0 0 12px; }
+  .list { display: grid; gap: 12px; }
+  article.card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 14px; padding: 14px 16px;
+  }
+  article.card.best { border-color: #b7d3ef; box-shadow: inset 3px 0 0 var(--best); }
+  .top { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; justify-content: space-between; }
+  .name { font-weight: 650; font-size: 1.05rem; margin: 0; }
+  .name a { color: inherit; text-decoration: none; }
+  .name a:hover { color: var(--accent); text-decoration: underline; }
+  .badge {
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.02em;
+    text-transform: uppercase; background: var(--best-soft); color: var(--best);
+    border-radius: 999px; padding: 4px 8px; white-space: nowrap;
+  }
+  .row { display: grid; gap: 6px; margin-top: 10px; color: var(--muted); font-size: 0.95rem; }
+  .row b { color: var(--ink); font-weight: 600; }
+  .topic { margin-top: 10px; color: var(--ink); }
+  .cost {
+    display: inline-block; margin-top: 8px;
+    background: var(--accent-soft); color: var(--accent);
+    border-radius: 8px; padding: 3px 8px; font-size: 0.85rem; font-weight: 600;
+  }
+  footer {
+    margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line);
+    color: var(--muted); font-size: 0.9rem;
+  }
+  footer a { color: var(--accent); }
+  .empty { color: var(--muted); padding: 24px 4px; }
+  @media (min-width: 720px) {
+    .row { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <h1>Chennai Tech Events — Nov &amp; Dec 2026</h1>
+    <p class="lede">Meetups, workshops, hackathons and conferences in and around Chennai from 9 Nov through 31 Dec 2026. Only events with a live public page are listed.</p>
+    <div class="meta">
+      <span class="pill">Last updated Nov 9, 2026</span>
+      <span class="pill">Times in IST</span>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filter events">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="nov" aria-pressed="false">November</button>
+      <button type="button" data-filter="dec" aria-pressed="false">December</button>
+      <button type="button" data-filter="best" aria-pressed="false">Best fit</button>
+    </div>
+    <p class="count" id="count"></p>
+
+    <div class="list" id="list">
+
+      <article class="card" data-month="nov" data-best="0">
+        <div class="top"><h2 class="name"><a href="https://luma.com/lajfe94b" rel="noopener" target="_blank">AI Prompt Wars Workshop</a></h2></div>
+        <div class="row"><div><b>When:</b> Wed Nov 11, 1:30–3:00 PM IST</div><div><b>Where:</b> SSN / Shiv Nadar University, Kalavakkam</div></div>
+        <span class="cost">Approval · sold out / waitlist</span>
+        <p class="topic">AI prompting workshop.</p>
+      </article>
+
+      <article class="card" data-month="nov" data-best="0">
+        <div class="top"><h2 class="name"><a href="https://luma.com/0be3gb5r" rel="noopener" target="_blank">Deep-Tech Startup Lab</a></h2></div>
+        <div class="row"><div><b>When:</b> Fri Nov 13, 5:00–9:00 PM IST</div><div><b>Where:</b> Raptee.HV HQ, Mugalivakkam</div></div>
+        <span class="cost">Free</span>
+        <p class="topic">Deep-tech founders, factory tour, hardware startups.</p>
+      </article>
+
+      <article class="card" data-month="nov" data-best="0">
+        <div class="top"><h2 class="name"><a href="https://www.eventbrite.com/e/techai-india-summit-chennai-2026-tickets-2004413875860" rel="noopener" target="_blank">TechAI India Summit – Chennai 2026</a></h2></div>
+        <div class="row"><div><b>When:</b> Sat Nov 14, 8:30 AM–5:30 PM IST</div><div><b>Where:</b> Holiday Inn Chennai OMR</div></div>
+        <span class="cost">Paid (~$21–41)</span>
+        <p class="topic">AI summit — innovate, network, execute.</p>
+      </article>
+
+      <article class="card" data-month="nov" data-best="0">
+        <div class="top"><h2 class="name"><a href="https://luma.com/56fv78k3" rel="noopener" target="_blank">CDC50 — CONFLUENCE</a></h2></div>
+        <div class="row"><div><b>When:</b> Sat Nov 14, 9:30 AM–4:30 PM IST</div><div><b>Where:</b> Ford Global Technology &amp; Business Center, Sholinganallur</div></div>
+        <span class="cost">Free</span>
+        <p class="topic">Community tech confluence / networking day.</p>
+      </article>
+
+      <article class="card" data-month="nov" data-best="0">
+        <div class="top"><h2 class="name"><a href="https://allevents.in/chennai/ai-build-lab-build-your-first-e-commerce-ai-assistant-tickets/80003545834688" rel="noopener" target="_blank">AI Build Lab: E-commerce AI Assistant</a></h2></div>
+        <div class="row"><div><b>When:</b> Sat Nov 14, 10:00 AM–1:00 PM IST</div><div><b>Where:</b> Klizer Technologies, Anna Nagar East</div></div>
+        <span class="cost">Paid ₹300</span>
+        <p class="topic">Hands-on AI tool-calling workshop for beginners.</p>
+      </article>
+
+      <article class="card" data-month="nov" data-best="0">
+        <div class="top"><h2 class="name"><a href="https://luma.com/kzuz7424" rel="noopener" target="_blank">Swift Chennai Design Edition</a></h2></div>
+        <div class="row"><div><b>When:</b> Sat Nov 14, 10:00 AM–1:00 PM IST</div><div><b>Where:</b> Chennai (venue shared after RSVP)</div></div>
+        <span class="cost">Approval</span>
+        <p class="topic">Swift / iOS design meetup.</p>
+      </article>
+
+      <article class="card best" data-month="nov" data-best="1">
+        <div class="top"><h2 class="name"><a href="https://luma.com/qbv82vvv" rel="noopener" target="_blank">Lakehouse, Lagers &amp; Legends — Postgres Meets the Lakehouse</a></h2><span class="badge">Best fit</span></div>
+        <div class="row"><div><b>When:</b> Sat Nov 14, 12:00–3:00 PM IST</div><div><b>Where:</b> Chennai (venue shared after RSVP)</div></div>
+        <span class="cost">Free</span>
+        <p class="topic">Postgres + lakehouse / analytics / AI data architecture.</p>
+      </article>
+
+      <article class="card" data-month="nov" data-best="0">
+        <div class="top"><h2 class="name"><a href="https://events.mlh.com/events/15702" rel="noopener" target="_blank">Build with Gemini — Chennai</a></h2></div>
+        <div class="row"><div><b>When:</b> Sat Nov 14, 9:00 AM–6:00 PM IST</div><div><b>Where:</b> Society Hall, Sriperumbudur</div></div>
+        <span class="cost">Students / university</span>
+        <p class="topic">MLH Gemini hack day.</p>
+      </article>
+
+      <article class="card" data-month="nov" data-best="0">
+        <div class="top"><h2 class="name"><a href="https://evalentx.com/hackathon" rel="noopener" target="_blank">CONVERGE by EvalentX</a></h2></div>
+        <div class="row"><div><b>When:</b> Mon–Tue Nov 16–17, 2026</div><div><b>Where:</b> SRM IST, Kattankulathur</div></div>
+        <span class="cost">See event page</span>
+        <p class="topic">National-level AI / deeptech hackathon + Agentic AI workshop.</p>
+      </article>
+
+      <article class="card" data-month="nov" data-best="0">
+        <div class="top"><h2 class="name"><a href="https://www.meetup.com/platform-engineers-chennai/events/316781822/" rel="noopener" target="_blank">What Day-2 Kubernetes Looks Like When It's Done Right</a></h2></div>
+        <div class="row"><div><b>When:</b> Thu Nov 19, 11:30 PM IST</div><div><b>Where:</b> Online (Platform Engineers Chennai)</div></div>
+        <span class="cost">Free · online</span>
+        <p class="topic">Kubernetes Day-2 ops / platform engineering webinar.</p>
+      </article>
+
+      <article class="card best" data-month="nov" data-best="1">
+        <div class="top"><h2 class="name"><a href="https://www.meetup.com/grafana-and-friends-chennai/events/317234811/" rel="noopener" target="_blank">Grafana &amp; Friends Chennai</a></h2><span class="badge">Best fit</span></div>
+        <div class="row"><div><b>When:</b> Sat Nov 21, 9:30 AM–1:00 PM IST</div><div><b>Where:</b> ZoomInfo, Perungudi</div></div>
+        <span class="cost">Meetup RSVP</span>
+        <p class="topic">Observability, OpenTelemetry, production debugging.</p>
+      </article>
+
+      <article class="card" data-month="nov" data-best="0">
+        <div class="top"><h2 class="name"><a href="https://allevents.in/chennai/master-generative-ai-2-day-workshop-at-iit-madras-research-park/4100030789883102" rel="noopener" target="_blank">Master Generative AI — 2 Day Workshop</a></h2></div>
+        <div class="row"><div><b>When:</b> Sat–Sun Nov 21–22, 10:00 AM–5:00 PM IST</div><div><b>Where:</b> IIT Madras Research Park, Tharamani</div></div>
+        <span class="cost">Paid ₹2,200</span>
+        <p class="topic">GenAI, RAG, agents, LangGraph — hands-on workshop.</p>
+      </article>
+
+      <article class="card" data-month="nov" data-best="0">
+        <div class="top"><h2 class="name"><a href="https://luma.com/nasscom-fo4l" rel="noopener" target="_blank">Nasscom DeepTech Confluence — Chennai</a></h2></div>
+        <div class="row"><div><b>When:</b> Thu Nov 26, 9:00 AM–5:30 PM IST</div><div><b>Where:</b> Chennai (shared with confirmed guests)</div></div>
+        <span class="cost">Approval</span>
+        <p class="topic">Curated deeptech founders, investors and enterprise connect.</p>
+      </article>
+
+      <article class="card" data-month="nov" data-best="0">
+        <div class="top"><h2 class="name"><a href="https://luma.com/58svhw3i" rel="noopener" target="_blank">Deeptech × AI × GPU Net Pre Summit Chennai</a></h2></div>
+        <div class="row"><div><b>When:</b> Fri Nov 27, 4:00–6:30 PM IST</div><div><b>Where:</b> Thoraipakkam</div></div>
+        <span class="cost">Approval · free</span>
+        <p class="topic">GPU and datacentre leaders connect.</p>
+      </article>
+
+      <article class="card best" data-month="nov" data-best="1">
+        <div class="top"><h2 class="name"><a href="https://luma.com/9jfazhiq" rel="noopener" target="_blank">fromDevtoOps Community Meetup</a></h2><span class="badge">Best fit</span></div>
+        <div class="row"><div><b>When:</b> Sat Nov 28, 9:30 AM–1:00 PM IST</div><div><b>Where:</b> TechnoRUCS, Pallikaranai</div></div>
+        <span class="cost">Approval · free</span>
+        <p class="topic">DevOps, SRE, Kubernetes, CI/CD, observability.</p>
+      </article>
+
+      <article class="card" data-month="nov" data-best="0">
+        <div class="top"><h2 class="name"><a href="https://www.meetup.com/technexus-community/events/317090484/" rel="noopener" target="_blank">Nexus AI Exchange: Chennai</a></h2></div>
+        <div class="row"><div><b>When:</b> Sat Nov 28, 9:30 AM–2:30 PM IST</div><div><b>Where:</b> Microsoft Prestige Polygon, Teynampet</div></div>
+        <span class="cost">Meetup RSVP + WhatsApp confirm</span>
+        <p class="topic">AI talks for professionals — beyond the hype.</p>
+      </article>
+
+      <article class="card best" data-month="nov" data-best="1">
+        <div class="top"><h2 class="name"><a href="https://www.meetup.com/chennai-microsoft-azure-user-group/events/317057800/" rel="noopener" target="_blank">Workshop: Become a Senior AI Engineer</a></h2><span class="badge">Best fit</span></div>
+        <div class="row"><div><b>When:</b> Sat Nov 28, 9:30 AM–5:00 PM IST</div><div><b>Where:</b> PRO Office, Teynampet</div></div>
+        <span class="cost">Ticket required (Meetup RSVP alone may not confirm)</span>
+        <p class="topic">RAG, agents, LangChain/LangGraph — production AI engineering.</p>
+      </article>
+
+      <article class="card" data-month="nov" data-best="0">
+        <div class="top"><h2 class="name"><a href="https://www.meetup.com/xmonkeys360/events/316972045/" rel="noopener" target="_blank">.NET Conf 2026 @Chennai</a></h2></div>
+        <div class="row"><div><b>When:</b> Sat Nov 28, 10:00 AM–4:00 PM IST</div><div><b>Where:</b> Microsoft Prestige Polygon, Teynampet</div></div>
+        <span class="cost">Meetup RSVP</span>
+        <p class="topic">.NET community conference day.</p>
+      </article>
+
+      <article class="card" data-month="nov" data-best="0">
+        <div class="top"><h2 class="name"><a href="https://luma.com/f1etxqss" rel="noopener" target="_blank">No Desks · Chennai · Founder’s meet</a></h2></div>
+        <div class="row"><div><b>When:</b> Sat Nov 28, 5:00–7:30 PM IST</div><div><b>Where:</b> Play Bae Cafe, Thoraipakkam</div></div>
+        <span class="cost">Approval</span>
+        <p class="topic">Founders networking meetup.</p>
+      </article>
+
+      <article class="card best" data-month="dec" data-best="1">
+        <div class="top"><h2 class="name"><a href="https://luma.com/sreday-2026-chennai-q4" rel="noopener" target="_blank">SREday Chennai 2026 Q4</a></h2><span class="badge">Best fit</span></div>
+        <div class="row"><div><b>When:</b> Sat Dec 5, 9:00 AM–6:00 PM IST</div><div><b>Where:</b> Hexaware Technologies, Siruseri</div></div>
+        <span class="cost">Free · approval</span>
+        <p class="topic">Site reliability, DevOps, cloud, observability.</p>
+      </article>
+
+      <article class="card" data-month="dec" data-best="0">
+        <div class="top"><h2 class="name"><a href="https://luma.com/jxj6y6an" rel="noopener" target="_blank">Solar Expo Chennai</a></h2></div>
+        <div class="row"><div><b>When:</b> Wed Dec 9, 9:00 AM–6:00 PM IST</div><div><b>Where:</b> World Trade Centre, Perungudi</div></div>
+        <span class="cost">Free</span>
+        <p class="topic">Solar / energy trade expo (adjacent to software tech).</p>
+      </article>
+
+      <article class="card" data-month="dec" data-best="0">
+        <div class="top"><h2 class="name"><a href="https://www.meetup.com/chennai-5g-research-development-engineer-meetup/events/xtvrwpyjcqbqb/" rel="noopener" target="_blank">3GPP and 5G Roadmap</a></h2></div>
+        <div class="row"><div><b>When:</b> Sat Dec 12, 7:00–9:00 PM IST</div><div><b>Where:</b> Chennai 5G R&amp;D Meetup (see Meetup)</div></div>
+        <span class="cost">Meetup RSVP</span>
+        <p class="topic">3GPP NR and 5G roadmap discussion.</p>
+      </article>
+
+      <article class="card" data-month="dec" data-best="0">
+        <div class="top"><h2 class="name"><a href="https://hackerx.org/tech-job-fairs/india/chennai/" rel="noopener" target="_blank">HackerX — Chennai</a></h2></div>
+        <div class="row"><div><b>When:</b> Thu Dec 17, 2026</div><div><b>Where:</b> Chennai (invite-only recruiting fair)</div></div>
+        <span class="cost">Free for approved attendees</span>
+        <p class="topic">Developer recruiting / tech job fair.</p>
+      </article>
+
+      <article class="card" data-month="dec" data-best="0">
+        <div class="top"><h2 class="name"><a href="https://www.indicon2026.com/" rel="noopener" target="_blank">IEEE INDICON 2026</a></h2></div>
+        <div class="row"><div><b>When:</b> Fri–Sun Dec 18–20, 2026</div><div><b>Where:</b> Sri Sairam Engineering College, Chennai</div></div>
+        <span class="cost">Conference registration (see site)</span>
+        <p class="topic">Academic conference — AI, 6G, cyber-physical systems.</p>
+      </article>
+
+      <article class="card best" data-month="dec" data-best="1">
+        <div class="top"><h2 class="name"><a href="https://konfhub.com/scipy-india-2026" rel="noopener" target="_blank">SciPy India Conference 2026</a></h2><span class="badge">Best fit</span></div>
+        <div class="row"><div><b>When:</b> Sat–Sun Dec 19–20, 9:00 AM–6:00 PM IST</div><div><b>Where:</b> IIT Madras, Chennai</div></div>
+        <span class="cost">Paid (combo from ~₹1,199 + GST)</span>
+        <p class="topic">Scientific Python, research software, data/AI workshops &amp; talks.</p>
+      </article>
+
+    </div>
+
+    <p class="empty" id="empty" hidden>No events match this filter.</p>
+
+    <footer>
+      <p><b>Best fit</b> highlights events oriented toward backend, distributed systems, SRE/DevOps, data platforms, or practical AI engineering.</p>
+      <p>Sources checked (Nov 9, 2026): Luma public discover API (<code>tech</code> / <code>ai</code> near Chennai), Meetup, Konfhub, Allevents, Eventbrite, MLH, SRE day, EvalentX, SciPy India, IEEE INDICON, HackerX, Hasgeek, FOSS United Chennai, CNCF Chennai, AWS User Group Chennai, GDG DevFest. Event pages were HTTP-checked; 404s and undated listings were dropped. Luma has no dedicated Chennai city slug (India featured places include Bengaluru, Mumbai, New Delhi).</p>
+      <p>Not found with a dated Nov–Dec 2026 page: AWS UG Chennai, CNCF Chennai, FOSS United Chennai. DevFest Chennai 2026 was Oct 17 (outside this window).</p>
+      <p><a href="/research/">← Research</a> · <a href="/">sites.deeka.work</a></p>
+    </footer>
+  </main>
+  <script>
+    (function () {
+      var buttons = document.querySelectorAll('.filters button');
+      var cards = Array.prototype.slice.call(document.querySelectorAll('#list .card'));
+      var countEl = document.getElementById('count');
+      var empty = document.getElementById('empty');
+      function apply(filter) {
+        var shown = 0;
+        cards.forEach(function (card) {
+          var month = card.getAttribute('data-month');
+          var best = card.getAttribute('data-best') === '1';
+          var ok = filter === 'all'
+            || (filter === 'nov' && month === 'nov')
+            || (filter === 'dec' && month === 'dec')
+            || (filter === 'best' && best);
+          card.hidden = !ok;
+          if (ok) shown += 1;
+        });
+        countEl.textContent = shown + ' event' + (shown === 1 ? '' : 's');
+        empty.hidden = shown !== 0;
+      }
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          buttons.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+          btn.setAttribute('aria-pressed', 'true');
+          apply(btn.getAttribute('data-filter'));
+        });
+      });
+      apply('all');
+    })();
+  </script>
+</body>
+</html>
