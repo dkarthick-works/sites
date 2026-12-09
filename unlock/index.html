@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Statement unlock</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #f4f5f7; margin: 0; display: flex; justify-content: center; padding: 40px 12px; color: #222; }
+  .card { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 24px 28px; width: 520px; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+  h1 { font-size: 20px; margin: 0 0 16px; }
+  fieldset { border: 1px solid #ddd; border-radius: 8px; margin: 0 0 12px; padding: 8px 14px 14px; }
+  legend { font-size: 14px; font-weight: 600; padding: 0 6px; }
+  label { display: block; font-size: 13px; margin: 8px 0 4px; }
+  input { width: 100%; box-sizing: border-box; padding: 9px 10px; font-size: 15px; border: 1px solid #bbb; border-radius: 6px; }
+  button { margin-top: 6px; width: 100%; padding: 10px; font-size: 15px; border: 0; border-radius: 6px; background: #1f5fbf; color: #fff; cursor: pointer; }
+  button:disabled { background: #9ab3d8; cursor: default; }
+  ul { list-style: none; padding: 0; margin: 20px 0 0; font-size: 14px; }
+  li { padding: 5px 0; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; gap: 10px; }
+  .ok { color: #1a7f37; } .bad { color: #b42318; }
+  #done { margin-top: 14px; font-weight: 600; white-space: pre-line; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>Statement unlock</h1>
+
+    <form id="icici-form" class="pw-form" method="post" action="#" autocomplete="on">
+      <fieldset>
+        <legend>ICICI</legend>
+        <label for="icici_user">Username</label>
+        <input id="icici_user" name="icici_user" type="text" autocomplete="username">
+        <label for="icici_pw">Password</label>
+        <input id="icici_pw" name="icici_pw" type="password" autocomplete="current-password">
+      </fieldset>
+    </form>
+
+    <form id="idfcsb-form" class="pw-form" method="post" action="#" autocomplete="on">
+      <fieldset>
+        <legend>IDFC account</legend>
+        <label for="idfcsb_user">Username</label>
+        <input id="idfcsb_user" name="idfcsb_user" type="text" autocomplete="username">
+        <label for="idfcsb_pw">Password</label>
+        <input id="idfcsb_pw" name="idfcsb_pw" type="password" autocomplete="current-password">
+      </fieldset>
+    </form>
+
+    <form id="idfccc-form" class="pw-form" method="post" action="#" autocomplete="on">
+      <fieldset>
+        <legend>IDFC card</legend>
+        <label for="idfccc_user">Username</label>
+        <input id="idfccc_user" name="idfccc_user" type="text" autocomplete="username">
+        <label for="idfccc_pw">Password</label>
+        <input id="idfccc_pw" name="idfccc_pw" type="password" autocomplete="current-password">
+      </fieldset>
+    </form>
+
+    <label for="files">Statement PDFs</label>
+    <input id="files" name="files" type="file" multiple accept=".pdf,application/pdf">
+    <button id="unlock-btn" type="button">Unlock all</button>
+
+    <ul id="status"></ul>
+    <div id="done"></div>
+  </div>
+
+<script type="module">
+import * as pdfjsLib from "./vendor/pdf.min.mjs";
+pdfjsLib.GlobalWorkerOptions.workerSrc = "./vendor/pdf.worker.min.mjs";
+
+const SLOTS = [
+  { label: "ICICI", id: "icici_pw" },
+  { label: "IDFC account", id: "idfcsb_pw" },
+  { label: "IDFC card", id: "idfccc_pw" },
+];
+const filesField = document.getElementById("files");
+const btn = document.getElementById("unlock-btn");
+const statusEl = document.getElementById("status");
+const doneEl = document.getElementById("done");
+let running = false;
+
+for (const f of document.querySelectorAll("form.pw-form")) f.addEventListener("submit", (e) => e.preventDefault());
+
+function setStatus(li, text, cls) { const s = li.querySelector(".s"); s.textContent = text; s.className = "s " + (cls || ""); }
+
+// group text items into lines by y (top-to-bottom), keep x for column rebuild
+function linesFromItems(items) {
+  const its = [];
+  for (const it of items) {
+    if (typeof it.str !== "string" || it.str.trim() === "") continue;
+    const t = it.transform;
+    its.push({ str: it.str, x: +t[4].toFixed(2), y: +t[5].toFixed(2), w: +(it.width || 0).toFixed(2), h: +(it.height || 0).toFixed(2) });
+  }
+  its.sort((a, b) => (b.y - a.y) || (a.x - b.x));
+  const lines = [];
+  for (const it of its) {
+    const tol = Math.max(2, (it.h || 8) * 0.4);
+    const line = lines.length ? lines[lines.length - 1] : null;
+    if (line && Math.abs(line.y - it.y) <= tol) line.items.push(it);
+    else lines.push({ y: it.y, items: [it] });
+  }
+  for (const l of lines) {
+    l.items.sort((a, b) => a.x - b.x);
+    l.text = l.items.map(i => i.str).join(" ").replace(/\s+/g, " ").trim();
+  }
+  return lines;
+}
+
+async function openWith(bytes, password) {
+  // fresh copy each attempt: pdf.js may transfer/detach the buffer
+  return pdfjsLib.getDocument({ data: bytes.slice(), password }).promise;
+}
+
+async function extract(pdf) {
+  const pages = [];
+  for (let p = 1; p <= pdf.numPages; p++) {
+    const page = await pdf.getPage(p);
+    const vp = page.getViewport({ scale: 1 });
+    const tc = await page.getTextContent();
+    pages.push({ page: p, width: +vp.width.toFixed(2), height: +vp.height.toFixed(2), lines: linesFromItems(tc.items) });
+  }
+  const lines = [];
+  for (const pg of pages) for (const l of pg.lines) lines.push({ page: pg.page, y: l.y, text: l.text, items: l.items });
+  return { pages, lines };
+}
+
+async function processFile(file, candidates) {
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  let lastPwError = null;
+  let tried = 0;
+  for (const c of candidates) {
+    tried++;
+    try {
+      const pdf = await openWith(bytes, c.password);
+      const n = pdf.numPages;
+      const { pages, lines } = await extract(pdf);
+      try { await pdf.destroy(); } catch (e) {}
+      return { ok: true, slot: c.label, data: { file: file.name, unlocked_with: c.label, page_count: n, pages, lines } };
+    } catch (e) {
+      if (e && e.name === "PasswordException") { lastPwError = e; continue; }
+      throw e;
+    }
+  }
+  if (tried === 0) {
+    // no passwords entered at all: an unencrypted PDF still opens
+    try {
+      const pdf = await openWith(bytes, "");
+      const n = pdf.numPages;
+      const { pages, lines } = await extract(pdf);
+      try { await pdf.destroy(); } catch (e) {}
+      return { ok: true, slot: "none (not encrypted)", data: { file: file.name, unlocked_with: "none (not encrypted)", page_count: n, pages, lines } };
+    } catch (e) {
+      if (e && e.name === "PasswordException") return { ok: false, reason: "no password worked" };
+      throw e;
+    }
+  }
+  return { ok: false, reason: lastPwError ? "no password worked" : "error" };
+}
+
+function download(obj, name) {
+  const blob = new Blob([JSON.stringify(obj, null, 1)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+
+async function unlockAll() {
+  if (running) return;
+  running = true;
+  btn.disabled = true;
+  statusEl.innerHTML = "";
+  doneEl.textContent = "";
+  const candidates = SLOTS.map(s => ({ label: s.label, password: document.getElementById(s.id).value })).filter(c => c.password !== "");
+  const files = Array.from(filesField.files || []);
+  const out = { generated_at: new Date().toISOString(), files: [] };
+  try {
+    if (files.length === 0) { doneEl.textContent = "No PDF files chosen"; return; }
+    for (const file of files) {
+      const li = document.createElement("li");
+      li.innerHTML = '<span class="f"></span><span class="s">working…</span>';
+      li.querySelector(".f").textContent = file.name;
+      statusEl.appendChild(li);
+      try {
+        const r = await processFile(file, candidates);
+        if (r.ok) {
+          out.files.push(r.data);
+          setStatus(li, "OK, " + r.data.page_count + " page" + (r.data.page_count === 1 ? "" : "s") + " (" + r.slot + ")", "ok");
+        } else {
+          setStatus(li, "no password worked", "bad");
+        }
+      } catch (e) {
+        setStatus(li, "error: " + (e && e.message ? e.message : String(e)), "bad");
+      }
+    }
+    let msg = "All done";
+    if (out.files.length > 0) {
+      download(out, "spendbook-extracted.json");
+      msg += "\nDownloaded spendbook-extracted.json";
+    }
+    doneEl.textContent = msg;
+  } finally {
+    for (const s of SLOTS) document.getElementById(s.id).value = "";
+    for (const c of candidates) c.password = "";
+    btn.disabled = false;
+    running = false;
+  }
+}
+
+btn.addEventListener("click", unlockAll);
+</script>
+</body>
+</html>
