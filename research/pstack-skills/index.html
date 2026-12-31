@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pstack skills: all 60, in plain words</title>
+<meta name="claude:search" content="A reference table of every skill in the pstack plugin for Cursor. Each row gives the skill name linked to its folder, a few-word summary, and a one or two sentence plain-English description. Skills are grouped by job, such as planning, review, verification and principles. Light green and white style, like a cheat sheet.">
+<meta name="description" content="Every skill in Cursor's pstack plugin, with a very short and a short description.">
+<style>:root{color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:#faf9f4;color:#17241f;font:15px/1.55 system-ui,sans-serif}
+header{background:#105b49;color:#fff;padding:48px 5%}h1{font:700 clamp(30px,5vw,52px)/1.1 Georgia;margin:.1em 0}
+header p{max-width:760px;font-size:17px;margin:.5em 0}header a{color:#e5f2b7}
+main{width:min(1100px,92%);margin:28px auto}
+.table{overflow:auto;border:1px solid #d6dfda;border-radius:14px;background:#fff}
+table{border-collapse:collapse;width:100%;min-width:700px}th,td{padding:10px 12px;border-bottom:1px solid #d6dfda;text-align:left;vertical-align:top}
+th{background:#eaf0ed;font-size:12px;text-transform:uppercase;letter-spacing:.03em;position:sticky;top:0}
+td:first-child{white-space:nowrap}td:nth-child(2){font-weight:600;width:22%}
+tr.g td{background:#e5f2b7;font:700 17px Georgia;color:#105b49}tr.g span{font:400 13px system-ui;color:#4c5b56}
+a{color:#087259}code{background:#eef2f0;padding:1px 5px;border-radius:5px;font-size:13px}
+footer{padding:24px 5%;color:#67736f;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+<h1>pstack skills, in plain words</h1>
+<p>All 60 skills in the <a href="https://github.com/cursor/plugins/tree/main/pstack/skills">pstack</a> plugin for Cursor (by poteto). Each has a very short and a short description. Start with <code>/setup-pstack</code>, then use <code>/poteto-mode</code>; it calls the other skills for you.</p>
+<p>Read from the repo on Dec 31, 2026. Descriptions are a plain-words summary of each skill's SKILL.md file.</p>
+</header>
+<main>
+<div class="table"><table>
+<thead><tr><th>Skill</th><th>In a few words</th><th>Short description</th></tr></thead>
+<tbody>
+<tr class="g"><td colspan="3">Start here <span>(3)</span></td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/poteto-mode"><code>poteto-mode</code></a></td><td>Main work mode</td><td>The main skill. It reads your task, picks one of 22 playbooks (bug fix, feature, perf and more), and calls the other skills as needed.</td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/poteto-help"><code>poteto-help</code></a></td><td>Help and skill picker</td><td>Ask it a question and it helps with pstack setup, using poteto-mode, or choosing the right skill for a task.</td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/setup-pstack"><code>setup-pstack</code></a></td><td>Pick models and budget</td><td>Finds which AI models you have and saves which model and how much thinking each role uses.</td></tr>
+<tr class="g"><td colspan="3">Plan and design <span>(5)</span></td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/architect"><code>architect</code></a></td><td>Design before code</td><td>Sketches types, function signatures and module layout first, then watches the code as it gets filled in.</td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/arena"><code>arena</code></a></td><td>Many tries, keep the best</td><td>Runs several agents on the same task at once, picks the best result, and adds the good parts of the others to it.</td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/figure-it-out"><code>figure-it-out</code></a></td><td>Plan for big work</td><td>For large or multi-part changes with no fitting playbook. Makes a plan you can check, tests ideas in a loop, and logs each decision.</td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/sharpen"><code>sharpen</code></a></td><td>Make the task deeper</td><td>Makes a task deeper, not bigger, and then rewrites your prompt.</td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/reframe"><code>reframe</code></a></td><td>Use expert words</td><td>Teaches the expert terms for what you are building, borrows ideas from nearby fields, and rewrites your description with them.</td></tr>
+<tr class="g"><td colspan="3">Build and code <span>(5)</span></td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/tdd"><code>tdd</code></a></td><td>Test first</td><td>Write a failing test first, then fix. Only used when you ask for it or when a cheap local test is clear.</td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/typescript-best-practices"><code>typescript-best-practices</code></a></td><td>TypeScript rules</td><td>Good TypeScript habits, applied when reading or editing .ts or .tsx files.</td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/swarm"><code>swarm</code></a></td><td>Run workers in parallel</td><td>Starts many parallel workers, waits for all of them, and gives back one combined report.</td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/make-bot-ui"><code>make-bot-ui</code></a></td><td>Button page for a bot</td><td>Builds a small page with buttons that wakes a bot through a webhook (a URL that receives a message), keeping the secret key on the server.</td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/no-comments"><code>no-comments</code></a></td><td>Remove needless comments</td><td>Sends a helper agent to find needless code comments, fixes what it finds, and offers to turn &quot;do not change&quot; notes into real checks.</td></tr>
+<tr class="g"><td colspan="3">Review and check <span>(5)</span></td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/blast-radius"><code>blast-radius</code></a></td><td>What could break</td><td>Finds what a change could break outside the diff, and proves it is safe by running real code.</td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/interrogate"><code>interrogate</code></a></td><td>Attack the change</td><td>Several reviewers try to break a change or design. Only problems proven by a real run are kept.</td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/benchmark-checklist"><code>benchmark-checklist</code></a></td><td>Check a speed test</td><td>Checks a performance number (what limits it, repeat runs, errors) before you report or act on it.</td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/correct"><code>correct</code></a></td><td>Stop repeated mistakes</td><td>Finds mistakes agents keep making in a repo and blocks each one with design, types, a lint rule or a test. Docs come last.</td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/no-prose"><code>no-prose</code></a></td><td>Rules into code</td><td>Finds written rules for agents, turns the ones that can be enforced into code, types, lints or tests, and trims the rest.</td></tr>
+<tr class="g"><td colspan="3">Verification <span>(5)</span></td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/create-verification-skill"><code>create-verification-skill</code></a></td><td>Make a &quot;use the app&quot; skill</td><td>Creates a project skill that drives your app the way a user does, to prove the UI, CLI or service works.</td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/maintain-verification-skill"><code>maintain-verification-skill</code></a></td><td>Keep that skill true</td><td>Checks the verification skill against the real app now and then, and fixes it in one pull request.</td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/create-formal-verification-skill"><code>create-formal-verification-skill</code></a></td><td>Make a proof skill</td><td>Creates a project skill that formally proves (with math tools, not just tests) the riskiest code, such as races, retries and state machines.</td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/maintain-formal-verification-skill"><code>maintain-formal-verification-skill</code></a></td><td>Keep proofs up to date</td><td>After code changes, updates the formal model, reruns it, and says if each failure is an old model or a real bug.</td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/statechart"><code>statechart</code></a></td><td>Check and draw a model</td><td>Checks a TLA+ model or a Lean 4 proof (formal math tools) and draws it as a diagram, with the shortest path to any bug.</td></tr>
+<tr class="g"><td colspan="3">Explain and catch up <span>(9)</span></td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/how"><code>how</code></a></td><td>How does it work</td><td>Explains how a part of the code works, how it runs, and where new code should go.</td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/why"><code>why</code></a></td><td>Why is it this way</td><td>Explains why code is the way it is: past decisions, tradeoffs and regressions, with sources.</td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/teach"><code>teach</code></a></td><td>Help me understand</td><td>Runs how and why together and turns them into one clear explanation for a person.</td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/bro"><code>bro</code></a></td><td>Say it simply</td><td>Says the last message again in plain words, with no jargon.</td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/in-your-own-words"><code>in-your-own-words</code></a></td><td>Restate my goal</td><td>The agent says back what it thinks your goal and problem are.</td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/ketchup"><code>ketchup</code></a></td><td>Catch me up</td><td>Sums up what changed in the chat since your last message, and lists every decision waiting on you.</td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/ketchup-video"><code>ketchup-video</code></a></td><td>Catch-up as video</td><td>Same as ketchup, but as a short video of slides with subtitles.</td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/recall"><code>recall</code></a></td><td>Where did I leave off</td><td>Rebuilds your recent work context from chat history and records, and gives a short status.</td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/show-me-your-work"><code>show-me-your-work</code></a></td><td>Decision log</td><td>Keeps a log file with one row per decision (what, why, proof, result) for long or unattended work.</td></tr>
+<tr class="g"><td colspan="3">Writing <span>(2)</span></td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/technical-writing"><code>technical-writing</code></a></td><td>Docs writing standard</td><td>A writing standard for docs, readmes, RFCs, PR descriptions and commit messages.</td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/unslop"><code>unslop</code></a></td><td>Remove AI tells</td><td>Cuts phrases that make writing sound AI-made.</td></tr>
+<tr class="g"><td colspan="3">Self-improvement <span>(2)</span></td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/automate-me"><code>automate-me</code></a></td><td>Turn my style into a skill</td><td>Writes or updates a personal &quot;-mode&quot; skill so agents work the way you like, using your past chats as evidence.</td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/reflect"><code>reflect</code></a></td><td>Learn from this chat</td><td>Reads the current chat for lasting lessons and turns each into an edit to an existing skill.</td></tr>
+<tr class="g"><td colspan="3">Principles (rules the agent follows) <span>(24)</span></td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/principle-attack-the-premise"><code>principle-attack-the-premise</code></a></td><td>Question the shared idea</td><td>When two fixes built on the same idea both fail, test that idea directly before writing another fix.</td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/principle-boundary-discipline"><code>principle-boundary-discipline</code></a></td><td>Check input at the edges</td><td>Put validation and error handling at system edges (CLI, config, network). Trust internal types inside.</td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/principle-build-the-lever"><code>principle-build-the-lever</code></a></td><td>Build a tool, not by hand</td><td>Build a script, codemod or skill that does or proves the work, instead of doing it by hand.</td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/principle-encode-lessons-in-structure"><code>principle-encode-lessons-in-structure</code></a></td><td>Rules as checks, not text</td><td>When you repeat an instruction, turn it into a lint, flag, runtime check or script.</td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/principle-exhaust-the-design-space"><code>principle-exhaust-the-design-space</code></a></td><td>Try 2-3 designs</td><td>For a new kind of UI or design choice, build two or three prototypes and compare them first.</td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/principle-experience-first"><code>principle-experience-first</code></a></td><td>User joy first</td><td>Pick what is best for the user over what is easy to build. Ship fewer, better features.</td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/principle-explain-the-number"><code>principle-explain-the-number</code></a></td><td>Understand the number</td><td>Before trusting a measured number, find what limits it and make sure it measures the real work.</td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/principle-fix-root-causes"><code>principle-fix-root-causes</code></a></td><td>Fix the real cause</td><td>Trace a bug back to where things first went wrong and fix it there, not with a patch on top.</td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/principle-foundational-thinking"><code>principle-foundational-thinking</code></a></td><td>Data structures first</td><td>Choose the right types and data structures before logic, so the rest of the code is obvious.</td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/principle-guard-the-context-window"><code>principle-guard-the-context-window</code></a></td><td>Save agent memory</td><td>Send big outputs to helper agents and keep only short summaries in the main chat.</td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/principle-laziness-protocol"><code>principle-laziness-protocol</code></a></td><td>Smallest change</td><td>Prefer deleting code and the smallest change. Avoid extra layers.</td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/principle-make-operations-idempotent"><code>principle-make-operations-idempotent</code></a></td><td>Safe to run again</td><td>Make steps give the same end result even after crashes, restarts or retries.</td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/principle-migrate-callers-then-delete-legacy-apis"><code>principle-migrate-callers-then-delete-legacy-apis</code></a></td><td>Move callers, delete old API</td><td>When adding a new internal API, move all callers and delete the old one in the same step.</td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/principle-minimize-reader-load"><code>principle-minimize-reader-load</code></a></td><td>Easy to read</td><td>Reduce layers and hidden state so code is easy to follow. Remove wrappers with one caller.</td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/principle-model-the-domain"><code>principle-model-the-domain</code></a></td><td>Shape data to the problem</td><td>Use a data structure (state machine, typed model, map) instead of many scattered if/else checks.</td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/principle-never-block-on-the-human"><code>principle-never-block-on-the-human</code></a></td><td>Don&#x27;t wait to ask</td><td>For work that can be undone, do it and show it instead of asking first. Still ask before things that can&#x27;t be undone.</td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/principle-outcome-oriented-execution"><code>principle-outcome-oriented-execution</code></a></td><td>Aim at the end state</td><td>In planned rewrites, go straight to the target design. Don&#x27;t keep throwaway bridge code.</td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/principle-prove-it-works"><code>principle-prove-it-works</code></a></td><td>Prove it works</td><td>Before saying done, check the real result (run it, read the value), not just &quot;it compiles&quot;.</td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/principle-redesign-from-first-principles"><code>principle-redesign-from-first-principles</code></a></td><td>Redesign, don&#x27;t bolt on</td><td>Add a new need as if it had been part of the design from the start.</td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/principle-separate-before-serializing-shared-state"><code>principle-separate-before-serializing-shared-state</code></a></td><td>Avoid shared writes</td><td>When many actors might write to the same thing, remove the sharing first. Use locks only if truly needed.</td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/principle-sequence-verifiable-units"><code>principle-sequence-verifiable-units</code></a></td><td>Small checked steps</td><td>Split big work into small steps that each end in a state you can check, and check each one.</td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/principle-subtract-before-you-add"><code>principle-subtract-before-you-add</code></a></td><td>Remove before adding</td><td>Delete dead code and extra checks first, then build on the simpler base.</td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/principle-test-behavior-not-implementation"><code>principle-test-behavior-not-implementation</code></a></td><td>Test what users see</td><td>Tests should check behavior users can see, not internal details.</td></tr>
+<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/principle-type-system-discipline"><code>principle-type-system-discipline</code></a></td><td>Strong types</td><td>Make bad states impossible in types, parse outside data at the edges, and handle every case.</td></tr>
+</tbody>
+</table></div>
+</main>
+<footer>Source: <a href="https://github.com/cursor/plugins/tree/main/pstack">cursor/plugins / pstack</a>. <a href="/">← home</a></footer>
+</body>
+</html>
