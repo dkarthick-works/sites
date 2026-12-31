@@ -1,0 +1,2511 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manas Arora — Complete Swing Trading System</title>
+<meta name="description" content="A 33-section guide to Manas Arora’s swing trading interview, covering volume scans, Strong Start and VCP 60 entries, exits and risk management.">
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1180px;padding:4vw 5%;color:#202a29;background:#fcfbf7;font:18px/1.65 Georgia,serif}header,nav,h1,h2,h3,h4,table,summary{font-family:system-ui,sans-serif}header{display:flex;flex-wrap:wrap;gap:1.3em;padding-bottom:16px;border-bottom:2px solid;font-size:14px}header a:first-child{margin-right:auto}a{color:#066556;text-underline-offset:3px}main{display:grid;grid-template-columns:260px minmax(0,1fr);gap:5%;margin-top:40px}details{position:sticky;top:1em;align-self:start;max-height:93vh;overflow:auto}summary{cursor:pointer;font-weight:700}nav a{display:block;padding:9px 0;border-bottom:1px solid #ddd;text-decoration:none;font-size:14px}nav a:hover{text-decoration:underline}h1,h2,h3,h4{line-height:1.22;letter-spacing:-.025em}h1{font-size:clamp(34px,4vw,54px);margin-top:0}h2{margin-top:2em;scroll-margin:24px}h3{margin-top:1.8em}hr{border:0;border-top:1px solid #c6cdc5;margin-top:3em}blockquote{border-left:4px solid #066556;margin:1em 0;padding-left:1em;font-style:italic}pre,.scroll{overflow:auto}pre{background:#162f2c;color:#fff;padding:18px;font-size:14px}table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:10px;border-bottom:1px solid #ccd4ce;text-align:left}th{background:#e1ece6}article{min-width:0;overflow-wrap:anywhere}ul,ol{padding-left:1.4em}@media(max-width:820px){main{display:block}details{position:static;max-height:35vh;margin-bottom:30px}}@media print{details,header{display:none}main{display:block}pre{white-space:pre-wrap}}
+</style><header><a href="../">← Learning</a><a href="master.md" download>Download Markdown</a><a href="timestamped.txt">Transcript</a></header><main><details open><summary>Contents · 33 sections</summary><nav><a href="#s1">1. The core philosophy</a>
+<a href="#s2">2. Trading universe</a>
+<a href="#s3">3. Timeframes and indicators</a>
+<a href="#s4">4. Stock discovery — The volume scanner</a>
+<a href="#s5">5. The most important distinction — Discovery is not entry</a>
+<a href="#s6">6. Master watchlist construction</a>
+<a href="#s7">7. What constitutes a valid setup?</a>
+<a href="#s8">8. His two entry systems</a>
+<a href="#s9">9. Entry Method 1 — Strong Start</a>
+<a href="#s10">10. His actual Strong Start example — Neogen</a>
+<a href="#s11">11. Entry Method 2 — VCP 60</a>
+<a href="#s12">12. Strong Start vs VCP 60</a>
+<a href="#s13">13. Initial stop-loss and trade risk</a>
+<a href="#s14">14. The first three days rule</a>
+<a href="#s15">15. Expected trade distribution</a>
+<a href="#s16">16. Holding period and time-based exits</a>
+<a href="#s17">17. Pyramiding — Adding to winners</a>
+<a href="#s18">18. Managing stop-losses while pyramiding</a>
+<a href="#s19">19. Exit strategy — One of his most distinctive rules</a>
+<a href="#s20">20. Portfolio construction</a>
+<a href="#s21">21. Position sizing and capital allocation</a>
+<a href="#s22">22. Market regime identification</a>
+<a href="#s23">23. What he does in a weak or bear market</a>
+<a href="#s24">24. Drawdown management</a>
+<a href="#s25">25. Monthly loss budget</a>
+<a href="#s26">26. Consecutive loss circuit breaker</a>
+<a href="#s27">27. His trading psychology</a>
+<a href="#s28">28. Automation and discretion</a>
+<a href="#s29">29. His complete daily operating procedure</a>
+<a href="#s30">30. Complete system in pseudocode</a>
+<a href="#s31">31. What he does not fully specify</a>
+<a href="#s32">32. All numerical parameters in one place</a>
+<a href="#s33">33. What I believe is the real edge of his system</a>
+</nav></details><article><h1>Manas Arora — Complete Swing Trading System</h1>
+<p>I've gone through the entire 35-minute interview, including the stock selection process, entry conditions, chart examples, position management, pyramiding, exit strategy, portfolio construction, risk management, market conditions and trading psychology.</p>
+<p>I've reconstructed his explanations into a <strong>structured trading playbook</strong>, rather than simply summarising the interview.</p>
+<p>I've also distinguished between:</p>
+<ul>
+<li><strong>Explicit rules:</strong> What he directly specifies.</li>
+<li><strong>Observations:</strong> What he has experienced in the market.</li>
+<li><strong>Discretionary decisions:</strong> Where he relies on judgement.</li>
+<li><strong>Unspecified rules:</strong> Details he doesn't fully explain, which would need clarification before automating or backtesting the system.</li>
+</ul>
+<p>All performance figures below are his stated observations and examples, not independently verified results.</p>
+<hr/>
+<h2 id="s1">1. The core philosophy</h2>
+<p><a href="https://www.youtube.com/watch?v=jE-fFzyElEM&amp;t=0s"><strong>Timestamp: 00:00–04:25</strong></a></p>
+<p>His entire trading system revolves around one fundamental principle:</p>
+<blockquote>
+<p>Stocks alternate between periods of volatility expansion and volatility contraction.</p>
+</blockquote>
+<p>Stocks do not move continuously in one direction. Even a stock that eventually becomes a 10-bagger moves in steps.</p>
+<p>A typical movement looks like this:</p>
+<ol>
+<li>The stock makes a significant upward move.</li>
+<li>It enters a resting or consolidation phase.</li>
+<li>Volatility contracts.</li>
+<li>Trading volume dries up.</li>
+<li>The stock resumes its upward movement.</li>
+<li>Another consolidation begins.</li>
+</ol>
+<p>His objective is to capture the upward movement between these resting periods.</p>
+<p>He does not want to participate in the entire journey of the stock.</p>
+<p>He wants to participate in <strong>the most profitable portion of the journey, in the shortest reasonable amount of time, with the smallest possible risk.</strong></p>
+<h3>His trading philosophy</h3>
+<ul>
+<li>Less effort, more reward.</li>
+<li>Fewer trades, better trades.</li>
+<li>Less screen time.</li>
+<li>Small, controlled losses.</li>
+<li>Large, potentially disproportionate winners.</li>
+<li>Concentrated positions rather than excessive diversification.</li>
+<li>Buy strength rather than weakness.</li>
+<li>Sell into strength rather than weakness.</li>
+<li>Allow the market to prove whether a trade is working.</li>
+<li>Avoid interfering unnecessarily with trades.</li>
+</ul>
+<p>He specifically mentions that, unlike many short-term trading styles, his system can actually benefit from being away from the screen.</p>
+<h3>Why swing trading?</h3>
+<p>According to him:</p>
+<ul>
+<li>It requires considerably less involvement than F&amp;O trading and scalping.</li>
+<li>It requires more involvement than long-term investing.</li>
+<li>Capital can be recycled faster than in long-term investing.</li>
+<li>Smaller accounts can participate in less-liquid opportunities that larger accounts might struggle to trade.</li>
+<li>It is suitable for people with full-time jobs, provided they have some time to dedicate to the market.</li>
+</ul>
+<p>It is not suitable for someone with absolutely no time to monitor positions.</p>
+<hr/>
+<h2 id="s2">2. Trading universe</h2>
+<p><a href="https://www.youtube.com/watch?v=jE-fFzyElEM&amp;t=193s"><strong>Timestamp: 03:13–04:25</strong></a></p>
+<p>He trades exclusively in:</p>
+<ul>
+<li>Small-cap stocks.</li>
+<li>Mid-cap stocks.</li>
+</ul>
+<p>He avoids large-cap stocks for this particular strategy.</p>
+<h3>Why small and mid caps?</h3>
+<p>Because he is looking for significant percentage movements over relatively short periods.</p>
+<p>His observations about the Indian stock market are:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Stock category</th>
+<th style="text-align: right;">Movement he discusses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Average stock swing</td>
+<td style="text-align: right;">20–25%</td>
+</tr>
+<tr>
+<td>Strong small/mid-cap swing</td>
+<td style="text-align: right;">40–50%</td>
+</tr>
+<tr>
+<td>Upper range of a strong swing</td>
+<td style="text-align: right;">50–60%</td>
+</tr>
+<tr>
+<td>Large-cap move of 40–50% in 1–2 months</td>
+<td style="text-align: right;">Very unlikely</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are his empirical expectations, not guaranteed limits.</p>
+<p>One of the most important implications is that he uses the <strong>typical magnitude of a swing in the Indian market to determine when to exit</strong>.</p>
+<p>He does not simply hold indefinitely while waiting for a stock to double.</p>
+<hr/>
+<h2 id="s3">3. Timeframes and indicators</h2>
+<p><a href="https://www.youtube.com/watch?v=jE-fFzyElEM&amp;t=582s"><strong>Timestamp: 09:42–10:45, 16:50–17:48, 25:46–26:22</strong></a></p>
+<p>His system is remarkably minimal when it comes to indicators.</p>
+<h3>Timeframes</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Timeframe</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Daily</td>
+<td>Stock selection, trend identification, base formation, strong-start entry</td>
+</tr>
+<tr>
+<td>60-minute</td>
+<td>Volatility contraction analysis and VCP entry</td>
+</tr>
+<tr>
+<td>First five minutes of trading</td>
+<td>Observing opening behaviour for a strong start</td>
+</tr>
+</tbody>
+</table></div>
+<p>He does not normally trade using five-minute or 15-minute charts.</p>
+<p>He acknowledges that the same volatility contraction principle exists across:</p>
+<ul>
+<li>5 minutes</li>
+<li>30 minutes</li>
+<li>60 minutes</li>
+<li>Daily</li>
+<li>Weekly</li>
+<li>Monthly</li>
+</ul>
+<p>However, moving to lower timeframes generates more opportunities, more trades and more involvement.</p>
+<p>That defeats his objective.</p>
+<h3>Indicators and market information</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Volume</td>
+<td>Initial stock discovery</td>
+</tr>
+<tr>
+<td>Relative volume</td>
+<td>Identifying unusually high activity</td>
+</tr>
+<tr>
+<td>20-period moving average</td>
+<td>Identifying the trend and consolidation area</td>
+</tr>
+<tr>
+<td>20 EMA</td>
+<td>Base formation and position management</td>
+</tr>
+<tr>
+<td>20 SMA</td>
+<td>Broader market condition assessment</td>
+</tr>
+<tr>
+<td>5-period moving average</td>
+<td>Trailing remaining positions after a large move</td>
+</tr>
+<tr>
+<td>Price action</td>
+<td>Entry, stop-loss and breakout confirmation</td>
+</tr>
+</tbody>
+</table></div>
+<p>He does not describe using:</p>
+<ul>
+<li>RSI</li>
+<li>MACD</li>
+<li>Bollinger Bands</li>
+<li>Supertrend</li>
+<li>Fibonacci retracements</li>
+<li>ADX</li>
+<li>Options open interest</li>
+<li>Fundamental valuation metrics</li>
+</ul>
+<p>That does not necessarily mean he never uses them, but they are not part of the system explained in this interview.</p>
+<hr/>
+<h2 id="s4">4. Stock discovery — The volume scanner</h2>
+<p><a href="https://www.youtube.com/watch?v=jE-fFzyElEM&amp;t=265s"><strong>Timestamp: 04:25–08:49</strong></a></p>
+<p>This is the first operational stage of the system.</p>
+<p>His primary belief is:</p>
+<p><strong>Every significant stock movement is accompanied by unusually high volume at some point near its beginning.</strong></p>
+<p>Therefore, instead of running dozens of different scanners, he concentrates on volume.</p>
+<p>He explains that many scanners eventually produce the same set of stocks.</p>
+<p>For example, stocks appearing in a 52-week-high scanner will often have appeared earlier in a volume scanner.</p>
+<h3>4.1 Primary scanner</h3>
+<p>He demonstrates the following filters using TradingView's stock screener.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th style="text-align: right;">Condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stock price</td>
+<td style="text-align: right;">≥ ₹30</td>
+</tr>
+<tr>
+<td>Daily percentage change</td>
+<td style="text-align: right;">&gt; 3%</td>
+</tr>
+<tr>
+<td>Relative volume</td>
+<td style="text-align: right;">Approximately 3× or greater</td>
+</tr>
+<tr>
+<td>Minimum volume</td>
+<td style="text-align: right;">200,000 shares</td>
+</tr>
+<tr>
+<td>Market-cap universe</td>
+<td style="text-align: right;">Small and mid caps</td>
+</tr>
+</tbody>
+</table></div>
+<p>The small/mid-cap restriction comes from his stated trading universe, rather than a clearly described screener setting.</p>
+<h4>Equivalent scanner logic</h4>
+<pre><code class="language-text">Price &gt;= 30
+AND
+Daily Change &gt; 3%
+AND
+Relative Volume &gt;= 3
+AND
+Volume &gt;= 200000
+</code></pre>
+<h3>4.2 Why these conditions?</h3>
+<h4>Minimum price of ₹30</h4>
+<p>This is the minimum price he demonstrates.</p>
+<p>He does not explain the exact reasoning behind ₹30 or treat it as a sacred threshold.</p>
+<h4>Daily change greater than 3%</h4>
+<p>He wants high-volume stocks moving upward.</p>
+<p>A stock can exhibit extraordinary trading volume because it is experiencing heavy selling.</p>
+<p>The positive price-change condition eliminates stocks falling on high volume.</p>
+<h4>Relative volume of 3</h4>
+<p>He wants stocks trading approximately three times their normal volume.</p>
+<p>This brings attention to unusual market activity.</p>
+<p>The precise lookback period used to calculate relative volume is not specified.</p>
+<h4>Minimum volume of 200,000 shares</h4>
+<p>He wants to exclude excessively illiquid stocks.</p>
+<p>Although he trades small caps, he still requires enough liquidity to execute his trades.</p>
+<h3>4.3 Alternative scanner</h3>
+<p>He also demonstrates another scanner involving three-month performance.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th style="text-align: right;">Condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Three-month performance</td>
+<td style="text-align: right;">≥ 30%</td>
+</tr>
+<tr>
+<td>Other parameters</td>
+<td style="text-align: right;">Described as remaining the same</td>
+</tr>
+</tbody>
+</table></div>
+<p>His objective is to demonstrate that different scans frequently return the same strong stocks.</p>
+<p>He also mentions the 52-week-high scanner as another possible discovery method.</p>
+<p>However, he believes that someone starting out can rely primarily on the volume scanner.</p>
+<h3>4.4 Do not over-optimise scanner parameters</h3>
+<p>He explicitly says not to become fixated on questions such as:</p>
+<ul>
+<li>Why exactly 200,000 shares?</li>
+<li>Why exactly three times relative volume?</li>
+<li>Why exactly this particular scanner?</li>
+</ul>
+<p>These parameters are discovery tools.</p>
+<p>They are not the actual trading edge by themselves.</p>
+<p>The edge comes from what happens <strong>after the stock has been discovered</strong>.</p>
+<hr/>
+<h2 id="s5">5. The most important distinction — Discovery is not entry</h2>
+<p><a href="https://www.youtube.com/watch?v=jE-fFzyElEM&amp;t=291s"><strong>Timestamp: 04:51–05:55</strong></a></p>
+<p>This is probably one of the most important details in the entire interview.</p>
+<p>He makes it very clear:</p>
+<p><strong>A stock appearing in the scanner is not a buy signal.</strong></p>
+<p>Most people make the mistake of buying a stock the day after discovering extraordinary volume.</p>
+<p>He does not.</p>
+<p>Instead, he waits for the stock to mature into a tradable setup.</p>
+<h3>Typical setup development period</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Approximate timing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Initial high-volume discovery</td>
+<td>Day 0</td>
+</tr>
+<tr>
+<td>Stock enters watchlist</td>
+<td>Day 0</td>
+</tr>
+<tr>
+<td>Consolidation develops</td>
+<td>Following days/weeks</td>
+</tr>
+<tr>
+<td>Volume contracts</td>
+<td>Following weeks</td>
+</tr>
+<tr>
+<td>Setup becomes ready</td>
+<td>Approximately 1–2 months later</td>
+</tr>
+<tr>
+<td>Entry</td>
+<td>Only after an entry trigger</td>
+</tr>
+</tbody>
+</table></div>
+<p>His example:</p>
+<p>If you scan a stock in January, it might become ready for a trade in February or March.</p>
+<p>The initial volume event tells him:</p>
+<blockquote>
+<p>This stock deserves my attention.</p>
+</blockquote>
+<p>It does not tell him:</p>
+<blockquote>
+<p>This stock should be bought tomorrow.</p>
+</blockquote>
+<hr/>
+<h2 id="s6">6. Master watchlist construction</h2>
+<p><a href="https://www.youtube.com/watch?v=jE-fFzyElEM&amp;t=448s"><strong>Timestamp: 07:28–08:49</strong></a></p>
+<p>He operates with a limited universe of stocks.</p>
+<h3>Step 1 — Discover stocks</h3>
+<p>Run the volume scanner and identify stocks showing unusual activity.</p>
+<h3>Step 2 — Add them to a master watchlist</h3>
+<p>Continue adding qualifying stocks until the watchlist contains approximately:</p>
+<p><strong>100 stocks.</strong></p>
+<h3>Step 3 — Stop scanning</h3>
+<p>Once the watchlist reaches 100 stocks, he stops actively looking for additional names.</p>
+<p>This is deliberate.</p>
+<p>He wants to spend time understanding and tracking existing opportunities instead of constantly searching for new ones.</p>
+<h3>Step 4 — Allow stocks to mature</h3>
+<p>Track these stocks over the coming weeks.</p>
+<p>Wait for:</p>
+<ul>
+<li>Consolidation.</li>
+<li>Volume contraction.</li>
+<li>Volatility contraction.</li>
+<li>A suitable base.</li>
+<li>A valid entry opportunity.</li>
+</ul>
+<h3>Step 5 — Establish a continuous opportunity cycle</h3>
+<p>After approximately one month, stocks in the watchlist should begin reaching different stages of setup development.</p>
+<p>Some will be ready this week.</p>
+<p>Others will be ready next week.</p>
+<p>Others may take another month.</p>
+<p>This creates a continuous pipeline of trading opportunities.</p>
+<h3>Step 6 — Rebuild when necessary</h3>
+<p>He gives the example of a market crash destroying the setups of 40–50 stocks from the original list of 100.</p>
+<p>In that situation:</p>
+<ol>
+<li>Remove or disregard the damaged setups.</li>
+<li>Restart the scanning process.</li>
+<li>Replenish the watchlist.</li>
+<li>Stop again when it reaches 100 names.</li>
+</ol>
+<p>He does not specify an exact mechanical condition for declaring an individual setup destroyed.</p>
+<hr/>
+<h2 id="s7">7. What constitutes a valid setup?</h2>
+<p><a href="https://www.youtube.com/watch?v=jE-fFzyElEM&amp;t=315s"><strong>Timestamp: 05:15–05:55, 08:49–11:04</strong></a></p>
+<p>Once a stock has been discovered, he looks for a particular sequence of price and volume behaviour.</p>
+<h3>7.1 Prior strength</h3>
+<p>The stock must have demonstrated strength through:</p>
+<ul>
+<li>A significant previous upward movement.</li>
+<li>Unusually high trading volume.</li>
+<li>An existing upward trend.</li>
+</ul>
+<p>He is not searching for beaten-down stocks simply because they have become quiet.</p>
+<p>He is looking for <strong>quiet periods in previously strong stocks</strong>.</p>
+<h3>7.2 Price consolidation</h3>
+<p>After the initial move, the stock should enter a resting period.</p>
+<p>During this period:</p>
+<ul>
+<li>Price may decline moderately.</li>
+<li>The stock may move sideways.</li>
+<li>Individual candle ranges become smaller.</li>
+<li>Price begins trading in a narrower range.</li>
+<li>Selling pressure appears to diminish.</li>
+</ul>
+<h3>7.3 Volume contraction</h3>
+<p>He looks for a significant reduction in volume relative to the earlier high-volume event.</p>
+<p>He specifically mentions an:</p>
+<p><strong>80–90% reduction in trading volume.</strong></p>
+<p>His example:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th style="text-align: right;">Trading volume</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Initial discovery day</td>
+<td style="text-align: right;">1,000,000 shares</td>
+</tr>
+<tr>
+<td>After contraction</td>
+<td style="text-align: right;">100,000–200,000 shares</td>
+</tr>
+<tr>
+<td>Reduction</td>
+<td style="text-align: right;">80–90%</td>
+</tr>
+</tbody>
+</table></div>
+<p>A mathematical representation of his example would be:</p>
+<pre><code class="language-text">Volume contraction =
+1 - (Current volume / Initial high volume)
+</code></pre>
+<p>For example:</p>
+<pre><code class="language-text">1 - (150,000 / 1,000,000)
+= 85%
+</code></pre>
+<p>He does not specify whether this must be a single day's volume or an average over multiple days.</p>
+<h3>7.4 Volatility contraction</h3>
+<p>The size of the price bars should become considerably smaller.</p>
+<p>Earlier in the trend, the stock may have had large price fluctuations.</p>
+<p>As the setup matures:</p>
+<ul>
+<li>Daily bars become narrow.</li>
+<li>Price movement becomes controlled.</li>
+<li>Large downward corrections disappear.</li>
+<li>The stock begins trading tightly.</li>
+</ul>
+<p>He describes this as the stock becoming almost dead.</p>
+<h3>7.5 Proximity to a rising 20-period moving average</h3>
+<p>He particularly likes stocks that become tight around a rising 20-period moving average.</p>
+<p>The moving average helps him identify:</p>
+<ul>
+<li>Whether the stock is in an uptrend.</li>
+<li>Whether the stock has returned to a reasonable consolidation area.</li>
+<li>Whether the price action is becoming tight.</li>
+</ul>
+<p>He refers to both a 20 MA and a 20 EMA during the interview, so the exact moving-average calculation is not consistently specified.</p>
+<h3>7.6 Why this setup works according to him</h3>
+<p>When a stock has:</p>
+<ul>
+<li>Demonstrated prior strength.</li>
+<li>Entered a consolidation.</li>
+<li>Experienced a significant reduction in volume.</li>
+<li>Experienced a significant contraction in volatility.</li>
+</ul>
+<p>He believes the next major event is likely to be volatility expansion.</p>
+<p>That expansion could occur in either direction.</p>
+<p>However, he believes there is a higher probability of the stock continuing in its previous direction.</p>
+<p>This is why he combines contraction with an existing uptrend.</p>
+<p>The most attractive feature is the potential asymmetry:</p>
+<ul>
+<li>The stock has become tight enough to allow a small stop-loss.</li>
+<li>A successful breakout could produce a much larger move.</li>
+</ul>
+<hr/>
+<h2 id="s8">8. His two entry systems</h2>
+<p>He explains exactly two entry methods:</p>
+<ol>
+<li><strong>Strong Start</strong></li>
+<li><strong>VCP 60 — Volatility Contraction Pattern on the 60-minute chart</strong></li>
+</ol>
+<p>Both methods are applied to stocks that have already qualified through his stock selection process.</p>
+<p>They are alternative entry mechanisms into the same underlying type of opportunity.</p>
+<hr/>
+<h2 id="s9">9. Entry Method 1 — Strong Start</h2>
+<p><a href="https://www.youtube.com/watch?v=jE-fFzyElEM&amp;t=664s"><strong>Timestamp: 11:04–13:49</strong></a></p>
+<p>This is his opening-session entry method.</p>
+<p>He uses the daily chart and observes the first few minutes of the trading session.</p>
+<h3>9.1 Prerequisites</h3>
+<p>Before market opening, the stock should already have:</p>
+<ul>
+<li>Appeared in his master watchlist.</li>
+<li>Demonstrated prior high-volume strength.</li>
+<li>Formed a suitable consolidation.</li>
+<li>Experienced volume contraction.</li>
+<li>Experienced volatility contraction.</li>
+<li>Become tight near the rising 20-period moving average.</li>
+<li>Been shortlisted for the next trading day.</li>
+</ul>
+<p>He is not applying this opening condition indiscriminately to every stock.</p>
+<h3>9.2 Opening conditions</h3>
+<p>The stock should:</p>
+<ol>
+<li>Open above the previous day's closing price.</li>
+<li>Demonstrate immediate buying strength.</li>
+<li>Cross the previous day's high.</li>
+<li>Ideally maintain an opening price equal to, or very close to, the day's low.</li>
+<li>Demonstrate this strength within the first five minutes.</li>
+</ol>
+<h4>Simplified conditions</h4>
+<pre><code class="language-text">Today's Open &gt; Previous Day's Close
+
+AND
+
+Current Price &gt; Previous Day's High
+
+AND
+
+Today's Open ≈ Today's Low
+</code></pre>
+<h3>9.3 Open equals low</h3>
+<p>This is an especially important characteristic.</p>
+<p>He prefers:</p>
+<pre><code class="language-text">Open = Low
+</code></pre>
+<p>However, exact equality is not mandatory.</p>
+<p>He accepts a difference of approximately:</p>
+<p><strong>0.5%.</strong></p>
+<p>A possible mathematical interpretation is:</p>
+<pre><code class="language-text">(Open - Low) / Open &lt;= 0.005
+</code></pre>
+<h4>Why does he like Open = Low?</h4>
+<p>Because it indicates that sellers have been unable to push the stock materially below its opening price.</p>
+<p>Buyers are in control from the beginning of the session.</p>
+<p>He considers the probability better when this condition is present.</p>
+<p>It is a preferred confirmation rather than an absolutely mandatory condition in every example.</p>
+<h3>9.4 First five minutes — Do nothing</h3>
+<p>He explicitly says that during the first three to five minutes:</p>
+<ul>
+<li>Observe.</li>
+<li>Do not immediately buy.</li>
+<li>Allow the opening price action to develop.</li>
+<li>Check whether buyers retain control.</li>
+</ul>
+<p>For Indian equities, this would ordinarily mean observing approximately 9:15–9:20 AM.</p>
+<p>After the first five minutes, he looks for the valid breakout.</p>
+<h3>9.5 Entry price</h3>
+<p>The ideal entry is when the stock crosses the previous day's high.</p>
+<pre><code class="language-text">Ideal entry = Previous day's high breakout
+</code></pre>
+<p>He understands that real-world execution may not allow him to enter at the perfect price.</p>
+<p>He permits approximately 0.5% above the ideal entry.</p>
+<p>His interview example uses an ideal entry of ₹1,703.</p>
+<pre><code class="language-text">Ideal entry = ₹1,703
+
+0.5% tolerance = ₹8.515
+
+Approximate acceptable price = ₹1,711.52
+</code></pre>
+<p>He does not describe a hard rejection rule for prices exceeding that tolerance, but approximately 0.5% is the execution flexibility he discusses.</p>
+<h3>9.6 Stop-loss</h3>
+<p>For Strong Start:</p>
+<p><strong>The stop-loss is the low of the day.</strong></p>
+<pre><code class="language-text">Stop-loss = Current day's low
+</code></pre>
+<p>The logic is that buyers have demonstrated control.</p>
+<p>If that opening strength is invalidated and the stock breaks its low, the trade is no longer behaving as expected.</p>
+<h3>9.7 Worked example</h3>
+<p>An illustrative example applying his rules:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Previous close</td>
+<td style="text-align: right;">₹990</td>
+</tr>
+<tr>
+<td>Previous high</td>
+<td style="text-align: right;">₹1,000</td>
+</tr>
+<tr>
+<td>Today's open</td>
+<td style="text-align: right;">₹995</td>
+</tr>
+<tr>
+<td>Today's low</td>
+<td style="text-align: right;">₹993</td>
+</tr>
+<tr>
+<td>Price after five minutes</td>
+<td style="text-align: right;">₹1,003</td>
+</tr>
+<tr>
+<td>Open-to-low difference</td>
+<td style="text-align: right;">0.20%</td>
+</tr>
+<tr>
+<td>Entry</td>
+<td style="text-align: right;">₹1,003</td>
+</tr>
+<tr>
+<td>Stop-loss</td>
+<td style="text-align: right;">₹993</td>
+</tr>
+<tr>
+<td>Entry risk</td>
+<td style="text-align: right;">1.00% approximately</td>
+</tr>
+</tbody>
+</table></div>
+<p>This would satisfy the opening conditions, assuming the underlying daily setup was valid.</p>
+<h3>9.8 What if the stock does not trigger?</h3>
+<p>He does not force an entry.</p>
+<p>A setup can remain valid for several consecutive days without producing an actual trade.</p>
+<p>He may shortlist the same stock repeatedly for three or four days.</p>
+<p>He continues tracking it until an entry appears or the setup deteriorates.</p>
+<hr/>
+<h2 id="s10">10. His actual Strong Start example — Neogen</h2>
+<p><a href="https://www.youtube.com/watch?v=jE-fFzyElEM&amp;t=539s"><strong>Timestamp: 08:59–13:49</strong></a></p>
+<p>He demonstrates the process using Neogen.</p>
+<p>The timeline is particularly useful because it shows how patient he is.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Event</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>April 22</td>
+<td>Extraordinary trading volume</td>
+</tr>
+<tr>
+<td>April 22 evening</td>
+<td>Stock would appear in the scanner</td>
+</tr>
+<tr>
+<td>Following weeks</td>
+<td>Stock is tracked</td>
+</tr>
+<tr>
+<td>May 18</td>
+<td>Potential setup identified</td>
+</tr>
+<tr>
+<td>May 19</td>
+<td>No valid entry</td>
+</tr>
+<tr>
+<td>May 20</td>
+<td>Setup remains valid; no entry</td>
+</tr>
+<tr>
+<td>May 22</td>
+<td>Stock becomes exceptionally tight</td>
+</tr>
+<tr>
+<td>May 25</td>
+<td>Actual entry opportunity</td>
+</tr>
+</tbody>
+</table></div>
+<p>The discovery-to-entry period is approximately 33 calendar days.</p>
+<p>This demonstrates three important concepts:</p>
+<ol>
+<li>The scanner finds the stock well before the entry.</li>
+<li>The setup can exist without an entry trigger.</li>
+<li>He waits patiently for confirmation rather than anticipating the breakout.</li>
+</ol>
+<hr/>
+<h2 id="s11">11. Entry Method 2 — VCP 60</h2>
+<p><a href="https://www.youtube.com/watch?v=jE-fFzyElEM&amp;t=829s"><strong>Timestamp: 13:49–17:48</strong></a></p>
+<p>VCP stands for <strong>Volatility Contraction Pattern</strong>.</p>
+<p>However, he makes an important distinction:</p>
+<p>He does not consider VCP merely a chart pattern.</p>
+<p>He considers volatility contraction and expansion a fundamental principle of market behaviour.</p>
+<h3>11.1 When does he use VCP 60?</h3>
+<p>Suppose a stock has:</p>
+<ul>
+<li>A valid daily setup.</li>
+<li>Previously demonstrated high volume.</li>
+<li>A rising 20-period moving average.</li>
+<li>An established base.</li>
+<li>Very tight daily price action over the last two or three days.</li>
+</ul>
+<p>But the stock does not produce a Strong Start in the morning.</p>
+<p>He does not necessarily abandon it.</p>
+<p>Instead, he examines the hourly chart for a tighter entry opportunity.</p>
+<h3>11.2 Chart configuration</h3>
+<p>He uses:</p>
+<ul>
+<li>Daily chart for the broader setup.</li>
+<li>60-minute chart for the precise entry.</li>
+</ul>
+<p>He describes having both charts available simultaneously.</p>
+<h3>11.3 What he looks for</h3>
+<p>He wants to see successively smaller corrections.</p>
+<p>His example:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Contraction</th>
+<th style="text-align: right;">Correction magnitude</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Earlier correction</td>
+<td style="text-align: right;">7.28%</td>
+</tr>
+<tr>
+<td>Later correction</td>
+<td style="text-align: right;">Approximately 2.5%</td>
+</tr>
+<tr>
+<td>Another figure mentioned</td>
+<td style="text-align: right;">2.2%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The stock:</p>
+<ol>
+<li>Corrects 7.28%.</li>
+<li>Starts moving upward again.</li>
+<li>Corrects only approximately 2.2–2.5%.</li>
+<li>Attempts to move higher again.</li>
+</ol>
+<p>The second correction is substantially smaller than the first.</p>
+<p>This demonstrates that the stock is becoming tighter.</p>
+<h3>11.4 Why the contraction must be small</h3>
+<p>This is a particularly important risk-management principle.</p>
+<p>He explains that if he intends to trade with a 3% stop-loss, he wants the stock's current volatility to be below 3%.</p>
+<p>If a stock is routinely fluctuating 7%, a 3% stop-loss may be hit during perfectly normal price movement.</p>
+<p>The setup is still too loose.</p>
+<p>He therefore waits for volatility to contract sufficiently before entering.</p>
+<pre><code class="language-text">Intended stop-loss = 3%
+
+Current contraction = 7%
+
+Result: Too loose
+</code></pre>
+<p>Versus:</p>
+<pre><code class="language-text">Intended stop-loss = 3%
+
+Current contraction = 2.5%
+
+Result: Potentially suitable
+</code></pre>
+<p><strong>He does not simply select a stock and impose an arbitrary stop-loss.</strong></p>
+<p>He waits for price behaviour to become compatible with his risk tolerance.</p>
+<h3>11.5 Entry trigger</h3>
+<p>Once the contraction becomes sufficiently tight, he places a buy trigger around the high that the stock is attempting to break.</p>
+<p>Conceptually:</p>
+<pre><code class="language-text">Entry = Breakout above the latest contraction high
+</code></pre>
+<p>He does not know in advance whether the breakout will succeed.</p>
+<p>He lets the stock trigger the trade.</p>
+<p>The exact identification of the reference high is demonstrated visually in the interview but not completely described by the transcript.</p>
+<h3>11.6 Entry timing</h3>
+<p>Unlike Strong Start, this entry can occur later in the session.</p>
+<p>He gives an example of approximately 11:00 AM.</p>
+<p>The stock may have:</p>
+<ul>
+<li>Failed to gap up.</li>
+<li>Failed to produce a strong opening.</li>
+<li>Remained quiet during the morning.</li>
+<li>Subsequently developed a tight hourly contraction.</li>
+</ul>
+<p>A valid VCP breakout can still provide an entry.</p>
+<h3>11.7 Execution tolerance</h3>
+<p>As with Strong Start, he accepts the possibility of entering approximately 0.5% above the ideal trigger.</p>
+<h3>11.8 Stop-loss</h3>
+<p>He mentions three closely related stop references:</p>
+<ul>
+<li>Low of the day.</li>
+<li>Low of the relevant breakout bar.</li>
+<li>Low of the contraction.</li>
+</ul>
+<p>His example produces a stop distance of approximately 2.5%.</p>
+<p>This is one area where his system is discretionary rather than completely mechanical.</p>
+<p>The underlying principle is to place the stop beneath the tight price structure that justified the entry.</p>
+<h3>11.9 Worked example</h3>
+<p>An illustrative VCP 60 setup:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Previous correction high</td>
+<td style="text-align: right;">₹1,000</td>
+</tr>
+<tr>
+<td>Previous correction low</td>
+<td style="text-align: right;">₹927.20</td>
+</tr>
+<tr>
+<td>Previous contraction</td>
+<td style="text-align: right;">7.28%</td>
+</tr>
+<tr>
+<td>Latest contraction high</td>
+<td style="text-align: right;">₹1,000</td>
+</tr>
+<tr>
+<td>Latest contraction low</td>
+<td style="text-align: right;">₹975</td>
+</tr>
+<tr>
+<td>Latest contraction</td>
+<td style="text-align: right;">2.5%</td>
+</tr>
+<tr>
+<td>Breakout entry</td>
+<td style="text-align: right;">₹1,001</td>
+</tr>
+<tr>
+<td>Stop-loss</td>
+<td style="text-align: right;">₹975</td>
+</tr>
+<tr>
+<td>Trade risk</td>
+<td style="text-align: right;">2.60% approximately</td>
+</tr>
+</tbody>
+</table></div>
+<p>The earlier contraction is too wide for his intended risk.</p>
+<p>The later contraction provides a more suitable entry structure.</p>
+<hr/>
+<h2 id="s12">12. Strong Start vs VCP 60</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Strong Start</th>
+<th>VCP 60</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primary chart</td>
+<td>Daily</td>
+<td>Hourly</td>
+</tr>
+<tr>
+<td>Underlying setup</td>
+<td>Strong stock consolidating</td>
+<td>Strong stock consolidating</td>
+</tr>
+<tr>
+<td>Entry timing</td>
+<td>First few minutes after opening observation</td>
+<td>Potentially later in the session</td>
+</tr>
+<tr>
+<td>Gap-up opening</td>
+<td>Expected above previous close</td>
+<td>Not required</td>
+</tr>
+<tr>
+<td>Open approximately equal to low</td>
+<td>Preferred</td>
+<td>Not specified as required</td>
+</tr>
+<tr>
+<td>Breakout reference</td>
+<td>Previous day's high</td>
+<td>Latest contraction high</td>
+</tr>
+<tr>
+<td>Stop-loss</td>
+<td>Day's low</td>
+<td>Bar, contraction or day's low</td>
+</tr>
+<tr>
+<td>Execution flexibility</td>
+<td>Approximately 0.5%</td>
+<td>Approximately 0.5%</td>
+</tr>
+<tr>
+<td>Intended risk</td>
+<td>Small, structure-dependent</td>
+<td>Usually around 2–3% in his examples</td>
+</tr>
+<tr>
+<td>Main advantage</td>
+<td>Immediate buying strength</td>
+<td>Tight entry without requiring a strong opening</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are not two unrelated trading strategies.</p>
+<p>They are two ways of entering a strong stock as it emerges from contraction.</p>
+<hr/>
+<h2 id="s13">13. Initial stop-loss and trade risk</h2>
+<p><a href="https://www.youtube.com/watch?v=jE-fFzyElEM&amp;t=927s"><strong>Timestamp: 15:27–16:40, 19:58–21:23</strong></a></p>
+<p>Throughout the interview, he repeatedly refers to small stops.</p>
+<p>The numbers he discusses are:</p>
+<ul>
+<li>2%.</li>
+<li>2.5%.</li>
+<li>3%.</li>
+</ul>
+<p>His typical stop appears to be approximately <strong>2–3%</strong>, depending on the setup.</p>
+<p>He does not explicitly establish 3% as an inviolable universal maximum for every trade.</p>
+<h3>His stop-loss philosophy</h3>
+<ul>
+<li>Enter close to the invalidation point.</li>
+<li>Let the stock's structure determine the stop.</li>
+<li>Avoid entering stocks that are too volatile for the intended stop.</li>
+<li>Accept small losses quickly.</li>
+<li>Do not keep increasing the stop distance to accommodate a loose stock.</li>
+</ul>
+<p>That last principle follows from his discussion of waiting for contraction rather than buying while volatility is still high.</p>
+<h3>Risk calculation</h3>
+<pre><code class="language-text">Trade risk % =
+(Entry price - Stop-loss price) / Entry price × 100
+</code></pre>
+<p>Example:</p>
+<pre><code class="language-text">Entry = ₹1,000
+Stop-loss = ₹975
+
+Risk = 2.5%
+</code></pre>
+<p>With a 20% portfolio allocation:</p>
+<pre><code class="language-text">Portfolio risk = 20% × 2.5%
+               = 0.5%
+</code></pre>
+<p>That distinction between trade risk and portfolio risk is central to his concentrated approach.</p>
+<hr/>
+<h2 id="s14">14. The first three days rule</h2>
+<p><a href="https://www.youtube.com/watch?v=jE-fFzyElEM&amp;t=1079s"><strong>Timestamp: 17:59–19:51, 26:38–27:04</strong></a></p>
+<p>This is one of the most important trade management rules in his entire system.</p>
+<p>Whenever he enters a trade, he assumes:</p>
+<p><strong>This could be my next 50% winner.</strong></p>
+<p>He gives the trade the first three trading days to demonstrate its potential.</p>
+<h3>During these three days</h3>
+<ul>
+<li>Do not interfere unnecessarily.</li>
+<li>Do not close merely because the stock has produced a quick profit.</li>
+<li>Do not allow fear of losing unrealised gains to dictate the exit.</li>
+<li>Allow the stock to demonstrate whether it is a genuine winner.</li>
+<li>Continue respecting the protective stop-loss.</li>
+</ul>
+<p>He specifically discusses the psychological difficulty of seeing:</p>
+<ul>
+<li>A 10% profit.</li>
+<li>A 20% profit.</li>
+<li>A decline from 20% back to 10%.</li>
+<li>The possibility of a much larger move.</li>
+</ul>
+<p>His argument is that if you repeatedly close trades at the first sign of profit, you will never participate in the really large movements.</p>
+<h3>Example</h3>
+<p>Suppose a stock produces:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Day</th>
+<th style="text-align: right;">Unrealised return</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Day 1</td>
+<td style="text-align: right;">+10%</td>
+</tr>
+<tr>
+<td>Day 2</td>
+<td style="text-align: right;">+7%</td>
+</tr>
+<tr>
+<td>Day 3</td>
+<td style="text-align: right;">+13%</td>
+</tr>
+<tr>
+<td>Day 8</td>
+<td style="text-align: right;">+28%</td>
+</tr>
+<tr>
+<td>Day 15</td>
+<td style="text-align: right;">+48%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Closing the stock on Day 1 because it has already returned 10% could eliminate the opportunity to participate in the larger swing.</p>
+<p>This is an illustrative example of his philosophy, not an actual trade from the interview.</p>
+<h3>He accepts giving back unrealised profits</h3>
+<p>He acknowledges that sometimes:</p>
+<ul>
+<li>A stock goes up 10%.</li>
+<li>The next day the gain disappears.</li>
+<li>It ultimately fails to become a winner.</li>
+</ul>
+<p>He accepts this as part of the cost of capturing larger winners.</p>
+<p>He is not trying to protect every percentage point of unrealised profit immediately.</p>
+<hr/>
+<h2 id="s15">15. Expected trade distribution</h2>
+<p><a href="https://www.youtube.com/watch?v=jE-fFzyElEM&amp;t=1167s"><strong>Timestamp: 19:27–19:51</strong></a></p>
+<p>He says that when taking a trade, he treats every trade as a potential big winner.</p>
+<p>However, out of ten trades, only approximately:</p>
+<p><strong>Two or three become significant winners.</strong></p>
+<p>The remaining trades may:</p>
+<ul>
+<li>Hit a small stop-loss.</li>
+<li>Produce a small gain.</li>
+<li>Give back unrealised profits.</li>
+<li>Fail to develop into meaningful winners.</li>
+</ul>
+<p>An important distinction:</p>
+<p>This does <strong>not</strong> necessarily mean his win rate is 20–30%.</p>
+<p>It means that 20–30% of his trades become meaningful large winners, according to his description.</p>
+<p>He does not provide enough information to calculate his actual win rate or expectancy.</p>
+<h3>The underlying payoff structure</h3>
+<p>If we use his typical numbers:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Potential outcome</th>
+<th style="text-align: right;">Return</th>
+<th style="text-align: right;">Reward relative to a 2.5% stop</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stop-loss</td>
+<td style="text-align: right;">-2.5%</td>
+<td style="text-align: right;">-1R</td>
+</tr>
+<tr>
+<td>Moderate move</td>
+<td style="text-align: right;">+10%</td>
+<td style="text-align: right;">+4R</td>
+</tr>
+<tr>
+<td>Good move</td>
+<td style="text-align: right;">+20%</td>
+<td style="text-align: right;">+8R</td>
+</tr>
+<tr>
+<td>Strong move</td>
+<td style="text-align: right;">+40%</td>
+<td style="text-align: right;">+16R</td>
+</tr>
+<tr>
+<td>Exceptional move</td>
+<td style="text-align: right;">+50%</td>
+<td style="text-align: right;">+20R</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are theoretical reward-to-risk multiples, not realised performance figures.</p>
+<p>His strategy depends on allowing approximately correct trades to produce disproportionately large returns relative to losses.</p>
+<hr/>
+<h2 id="s16">16. Holding period and time-based exits</h2>
+<p><a href="https://www.youtube.com/watch?v=jE-fFzyElEM&amp;t=1191s"><strong>Timestamp: 19:51–21:23</strong></a></p>
+<p>His holding period depends on how the stock behaves.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Trade type</th>
+<th>Typical holding period</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Failed trade</td>
+<td>Same day or next day</td>
+</tr>
+<tr>
+<td>Losing trade</td>
+<td>Approximately 1–2 days</td>
+</tr>
+<tr>
+<td>Strong winner</td>
+<td>Approximately 2–4 weeks</td>
+</tr>
+<tr>
+<td>Extended winner</td>
+<td>Occasionally up to 2 months</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Does he use a time stop?</h3>
+<p>Generally, not as a separate requirement for his own style.</p>
+<p>Because his stops are so tight, he believes a stock will ordinarily do one of two things:</p>
+<ol>
+<li>Hit the stop-loss relatively quickly.</li>
+<li>Start demonstrating strong upward movement.</li>
+</ol>
+<p>He says it is rare for a stock with a 2% stop-loss to remain open for five days without either stopping out or showing progress.</p>
+<p>He does not expect to hold a stock doing nothing for ten days.</p>
+<h3>Exception — Wider stop-loss strategies</h3>
+<p>He explains that traders using wider stops may need a time-based invalidation rule.</p>
+<p>For example:</p>
+<ul>
+<li>Give the trade approximately one week.</li>
+<li>Evaluate whether the stock is moving in the expected direction.</li>
+<li>Exit if the expected movement is not developing.</li>
+</ul>
+<p>This is his suggestion for wider-stop traders, not a mandatory seven-day exit in his own system.</p>
+<hr/>
+<h2 id="s17">17. Pyramiding — Adding to winners</h2>
+<p><a href="https://www.youtube.com/watch?v=jE-fFzyElEM&amp;t=1283s"><strong>Timestamp: 21:23–24:18</strong></a></p>
+<p>Pyramiding is a significant part of his system.</p>
+<p>He does not simply buy a stock once and wait for the final exit.</p>
+<p>He may add to the same stock multiple times if it continues producing valid opportunities.</p>
+<h3>17.1 His golden rule for pyramiding</h3>
+<p>Whenever he considers adding to an existing position, he mentally removes the existing position.</p>
+<p>He asks:</p>
+<blockquote>
+<p>If I did not already own this stock, would I initiate a completely new position here today?</p>
+</blockquote>
+<p>If the answer is an obvious yes, he considers adding.</p>
+<p>If the answer is no, the existing position is not a sufficient reason to buy more.</p>
+<h3>17.2 Conditions for adding</h3>
+<p>In his example, he looks for:</p>
+<ul>
+<li>A stock that has already demonstrated strength.</li>
+<li>A new consolidation or base.</li>
+<li>Price remaining near the 20 EMA.</li>
+<li>Tight price action.</li>
+<li>Remaining upside potential.</li>
+<li>A new VCP 60 or Strong Start trigger.</li>
+</ul>
+<p>The stock should still be attractive as a fresh trade.</p>
+<h3>17.3 He prioritises existing winners</h3>
+<p>If an existing holding produces another excellent setup, he prefers it over buying a completely new stock.</p>
+<p>He gives three reasons.</p>
+<h4>Reason 1 — Easier management</h4>
+<p>There is one fewer independent stock to manage.</p>
+<h4>Reason 2 — Better capital allocation</h4>
+<p>He can concentrate his capital in a stock that has continued to demonstrate favourable behaviour.</p>
+<h4>Reason 3 — Proven relative strength</h4>
+<p>The existing stock has already survived market conditions.</p>
+<p>If the broader market has been weak but the stock has remained strong, it has demonstrated resilience.</p>
+<p>That makes it more attractive to him than an unproven opportunity.</p>
+<h3>17.4 His example of three entries</h3>
+<p>He demonstrates a stock where:</p>
+<h4>First entry</h4>
+<ul>
+<li>High-volume discovery.</li>
+<li>Previous upward movement of approximately 30–40%.</li>
+<li>Base formation near the 20-period moving average.</li>
+<li>Gap-up opening.</li>
+<li>Open approximately equal to low.</li>
+<li>Strong Start entry.</li>
+</ul>
+<h4>Second entry</h4>
+<ul>
+<li>Stock forms another valid consolidation.</li>
+<li>Remains close to the 20 EMA.</li>
+<li>Shows tight hourly contraction.</li>
+<li>VCP 60 triggers.</li>
+</ul>
+<h4>Third entry</h4>
+<ul>
+<li>Another valid setup develops.</li>
+<li>Another Strong Start appears.</li>
+<li>Additional capital is allocated.</li>
+</ul>
+<p>The stock eventually completes a movement of approximately 50%.</p>
+<p>He therefore captures the same underlying move through multiple entries.</p>
+<h3>Important limitation</h3>
+<p>He demonstrates three entries, but he does not explicitly state that three is the maximum number of entries allowed.</p>
+<p>He also does not specify the exact size of each addition.</p>
+<hr/>
+<h2 id="s18">18. Managing stop-losses while pyramiding</h2>
+<p><a href="https://www.youtube.com/watch?v=jE-fFzyElEM&amp;t=1624s"><strong>Timestamp: 27:04–27:28</strong></a></p>
+<p>This is a critical part of the system.</p>
+<p>When a stock:</p>
+<ol>
+<li>Moves upward.</li>
+<li>Forms a new base.</li>
+<li>Breaks out of that base.</li>
+</ol>
+<p>He moves the stop-loss of the earlier position upward.</p>
+<p>His objective is to make the first position effectively risk-free before or while adding another position.</p>
+<h3>Illustrative example</h3>
+<h4>Initial entry</h4>
+<pre><code class="language-text">Entry 1 = ₹100
+Stop-loss = ₹97.50
+Quantity = 1,000
+
+Initial risk = ₹2,500
+</code></pre>
+<h4>Stock moves higher and forms another base</h4>
+<pre><code class="language-text">Current price = ₹110
+New base low = ₹107.50
+</code></pre>
+<p>He can raise the original stop-loss.</p>
+<pre><code class="language-text">Entry 1 = ₹100
+Updated stop = ₹107.50
+</code></pre>
+<p>The original position now has a theoretical locked-in profit of ₹7.50 per share, assuming execution at that price.</p>
+<h4>Second entry</h4>
+<pre><code class="language-text">Entry 2 = ₹110
+Stop-loss = ₹107.50
+Quantity = 1,000
+
+Additional risk = ₹2,500
+</code></pre>
+<p>The new position introduces fresh risk, but the earlier position now has a protective profit cushion.</p>
+<p>This is what he means when he says:</p>
+<ul>
+<li>Allocation increases.</li>
+<li>The first position becomes free.</li>
+<li>Overall portfolio risk need not increase.</li>
+</ul>
+<p>In real markets, overnight gaps, liquidity and slippage mean that a raised stop cannot make a position literally risk-free.</p>
+<hr/>
+<h2 id="s19">19. Exit strategy — One of his most distinctive rules</h2>
+<p><a href="https://www.youtube.com/watch?v=jE-fFzyElEM&amp;t=193s"><strong>Timestamp: 03:13–04:05, 24:18–26:38</strong></a></p>
+<p>His exit system is based heavily on understanding the normal magnitude of a swing.</p>
+<p>He does not use a fixed 2:1 or 3:1 reward-to-risk target.</p>
+<p>He also does not simply hold everything until a long moving average breaks.</p>
+<p>Instead, he starts distributing his position as the stock reaches what he considers the upper range of its likely movement.</p>
+<h3>19.1 Measure the move from the previous swing, not your entry</h3>
+<p>This is extremely important.</p>
+<p>The stock does not know your entry price.</p>
+<p>Suppose:</p>
+<pre><code class="language-text">Previous swing low = ₹100
+First entry = ₹110
+Second entry = ₹120
+Third entry = ₹130
+Current price = ₹150
+</code></pre>
+<p>The stock has already completed a 50% movement from its swing low.</p>
+<p>However:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Entry</th>
+<th style="text-align: right;">Individual return at ₹150</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>₹110</td>
+<td style="text-align: right;">+36.36%</td>
+</tr>
+<tr>
+<td>₹120</td>
+<td style="text-align: right;">+25.00%</td>
+</tr>
+<tr>
+<td>₹130</td>
+<td style="text-align: right;">+15.38%</td>
+</tr>
+</tbody>
+</table></div>
+<p>He would not expect another 50% movement from the third entry simply because he entered at ₹130.</p>
+<p>The market's movement is measured independently of his personal cost basis.</p>
+<h4>Formula</h4>
+<pre><code class="language-text">Swing movement % =
+(Current price - Reference swing low)
+/
+Reference swing low
+× 100
+</code></pre>
+<p>The precise identification of his reference swing point is not mechanically defined in the transcript.</p>
+<h3>19.2 Begin preparing exits around 38–40%</h3>
+<p>He gives an example where the stock has already moved approximately 38%.</p>
+<p>He understands that the 40% range is approaching.</p>
+<p>At this stage, he begins preparing substantial sell orders.</p>
+<p>He does not wait until the exact 50% target is reached.</p>
+<h3>19.3 Sell aggressively in the 40–50% region</h3>
+<p>Once the stock enters the 40% range, he begins selling aggressively.</p>
+<p>He mentions selling approximately:</p>
+<p><strong>70–80% of the allocated position.</strong></p>
+<p>The exact percentage depends on the situation.</p>
+<p>His focus is on locking in the major portion of the move.</p>
+<h3>19.4 Do not attempt to capture the last few percentage points</h3>
+<p>He warns that trying to squeeze out another 5% can result in giving back a significant portion of the entire movement.</p>
+<p>He has observed traders becoming emotionally attached to a precise 50% target.</p>
+<p>They refuse to sell at 40–45% because they want the full target.</p>
+<p>He considers that a mistake.</p>
+<h3>19.5 Keep a smaller residual position</h3>
+<p>He mentions retaining approximately:</p>
+<ul>
+<li>20%.</li>
+<li>25%.</li>
+<li>30%.</li>
+</ul>
+<p>These figures vary slightly during the discussion.</p>
+<p>The consistent principle is:</p>
+<p><strong>Exit the majority of the position and allow a smaller portion to continue participating if the trend extends.</strong></p>
+<h3>19.6 Trail the remaining position with a shorter moving average</h3>
+<p>Once the stock has already advanced 40–50%, he does not like using the 20 EMA as a trailing stop.</p>
+<p>The moving average may have become too distant from the current price.</p>
+<p>His example:</p>
+<pre><code class="language-text">Current stock price = ₹900
+
+20 EMA = ₹750
+
+Potential giveback = ₹150
+                   = 16.67%
+</code></pre>
+<p>He considers this excessive.</p>
+<p>Instead, he suggests switching to a shorter moving average, such as a five-period moving average.</p>
+<p>That provides a closer trailing reference.</p>
+<p>He does not specify whether this is a 5 EMA or 5 SMA, or whether the exit requires a closing-price breach.</p>
+<h3>19.7 Exit the remaining position around the 60% region</h3>
+<p>If the stock continues advancing into approximately the 60% movement range, he sells whatever remains.</p>
+<p>Again, this is his observed upper-range approach, not a universal mathematical limit on stock movements.</p>
+<h3>Complete exit ladder</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Swing movement</th>
+<th>His intended action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Early movement</td>
+<td>Allow trade to develop</td>
+</tr>
+<tr>
+<td>First three days</td>
+<td>Avoid premature profit-taking</td>
+</tr>
+<tr>
+<td>Approximately 38%</td>
+<td>Begin preparing substantial exits</td>
+</tr>
+<tr>
+<td>40–50%</td>
+<td>Sell aggressively</td>
+</tr>
+<tr>
+<td>40–50%</td>
+<td>Reduce approximately 70–80% of the position</td>
+</tr>
+<tr>
+<td>Remaining 20–30%</td>
+<td>Trail with a shorter moving average</td>
+</tr>
+<tr>
+<td>Around 60%</td>
+<td>Exit remaining position</td>
+</tr>
+</tbody>
+</table></div>
+<p>His central principle is to <strong>sell into strength while other market participants are still enthusiastic</strong>.</p>
+<hr/>
+<h2 id="s20">20. Portfolio construction</h2>
+<p><a href="https://www.youtube.com/watch?v=jE-fFzyElEM&amp;t=1652s"><strong>Timestamp: 27:32–29:51</strong></a></p>
+<p>He takes a concentrated approach to portfolio construction.</p>
+<h3>20.1 Master watchlist vs actionable watchlist</h3>
+<p>There is an important distinction between these two lists.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Watchlist</th>
+<th style="text-align: right;">Number of stocks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Master tracking watchlist</td>
+<td style="text-align: right;">Approximately 100</td>
+</tr>
+<tr>
+<td>Next-day actionable watchlist</td>
+<td style="text-align: right;">Maximum approximately 5–6</td>
+</tr>
+<tr>
+<td>Open positions in a small portfolio</td>
+<td style="text-align: right;">Approximately 4–5</td>
+</tr>
+</tbody>
+</table></div>
+<p>He does not intend to monitor 100 stocks actively during market hours.</p>
+<p>He tracks 100 stocks to identify a handful of timely opportunities.</p>
+<h3>20.2 Why only five or six actionable stocks?</h3>
+<p>Because of:</p>
+<ul>
+<li>FOMO.</li>
+<li>Cognitive overload.</li>
+<li>Execution difficulties.</li>
+<li>Unnecessary decision-making.</li>
+<li>Overtrading.</li>
+</ul>
+<p>He explains that even if you track 20 stocks, you will still experience FOMO when the 21st stock breaks out.</p>
+<p>Therefore, the solution is not to keep increasing the watchlist.</p>
+<p>The solution is to limit the universe.</p>
+<h3>20.3 How does he choose between multiple valid setups?</h3>
+<p>This is surprisingly straightforward.</p>
+<p><strong>He takes the stock that breaks out first.</strong></p>
+<p>Suppose he has five stocks on his actionable watchlist.</p>
+<ul>
+<li>Stock A triggers first — he takes Stock A.</li>
+<li>Stock B triggers next — he takes Stock B if he has remaining risk capacity.</li>
+<li>Other stocks trigger — he evaluates whether he can accommodate further exposure.</li>
+</ul>
+<p>He does not describe a complex scoring or ranking system.</p>
+<p>The market determines which qualifying stock demonstrates strength first.</p>
+<p>Existing holdings producing another exceptional setup receive additional priority, as discussed in the pyramiding section.</p>
+<h3>20.4 Number of simultaneous positions</h3>
+<p>He says that a small account can be adequately allocated using approximately:</p>
+<p><strong>Four to five positions.</strong></p>
+<p>He describes this as a practical portfolio structure, rather than explicitly defining a hard maximum.</p>
+<hr/>
+<h2 id="s21">21. Position sizing and capital allocation</h2>
+<p><a href="https://www.youtube.com/watch?v=jE-fFzyElEM&amp;t=1713s"><strong>Timestamp: 28:33–29:51</strong></a></p>
+<p>His preferred position sizes are relatively concentrated.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Account or experience context</th>
+<th style="text-align: right;">Allocation discussed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Small account with sufficient knowledge</td>
+<td style="text-align: right;">15–20% per stock</td>
+</tr>
+<tr>
+<td>His usual target</td>
+<td style="text-align: right;">20%</td>
+</tr>
+<tr>
+<td>Smaller account with strong risk discipline</td>
+<td style="text-align: right;">20–25%</td>
+</tr>
+</tbody>
+</table></div>
+<p>He mentions conventional warnings against allocating 25–30% to one stock but specifically endorses approximately 20–25% for sufficiently disciplined traders.</p>
+<p>He makes it clear that this approach assumes:</p>
+<ul>
+<li>You understand stock selection.</li>
+<li>You understand entry conditions.</li>
+<li>You know how to execute stop-losses.</li>
+<li>You do not violate your risk-management rules.</li>
+</ul>
+<h3>21.1 Why does he concentrate?</h3>
+<p>Because he wants successful trades to meaningfully affect the entire portfolio.</p>
+<p>His example:</p>
+<pre><code class="language-text">Portfolio allocation = 20%
+
+Stock return = 40%
+
+Portfolio contribution = 20% × 40%
+                       = 8%
+</code></pre>
+<p>A single successful trade could therefore produce an 8% portfolio contribution before costs and partial exits.</p>
+<p>Conversely, a trade with a tight stop produces a relatively small portfolio loss.</p>
+<h3>21.2 Portfolio risk calculations</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Position allocation</th>
+<th style="text-align: right;">Stock stop-loss</th>
+<th style="text-align: right;">Portfolio risk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">15%</td>
+<td style="text-align: right;">2%</td>
+<td style="text-align: right;">0.30%</td>
+</tr>
+<tr>
+<td style="text-align: right;">15%</td>
+<td style="text-align: right;">3%</td>
+<td style="text-align: right;">0.45%</td>
+</tr>
+<tr>
+<td style="text-align: right;">20%</td>
+<td style="text-align: right;">2%</td>
+<td style="text-align: right;">0.40%</td>
+</tr>
+<tr>
+<td style="text-align: right;">20%</td>
+<td style="text-align: right;">2.5%</td>
+<td style="text-align: right;">0.50%</td>
+</tr>
+<tr>
+<td style="text-align: right;">20%</td>
+<td style="text-align: right;">3%</td>
+<td style="text-align: right;">0.60%</td>
+</tr>
+<tr>
+<td style="text-align: right;">25%</td>
+<td style="text-align: right;">2%</td>
+<td style="text-align: right;">0.50%</td>
+</tr>
+<tr>
+<td style="text-align: right;">25%</td>
+<td style="text-align: right;">2.5%</td>
+<td style="text-align: right;">0.625%</td>
+</tr>
+<tr>
+<td style="text-align: right;">25%</td>
+<td style="text-align: right;">3%</td>
+<td style="text-align: right;">0.75%</td>
+</tr>
+</tbody>
+</table></div>
+<p>He describes the downside as approximately 0.5–1% of the portfolio in a losing trade.</p>
+<p>His concentration approach depends on respecting those tight stops.</p>
+<h3>21.3 Example with a ₹5 lakh portfolio</h3>
+<p>Using his usual 20% allocation:</p>
+<pre><code class="language-text">Total capital = ₹5,00,000
+
+Allocation per stock = ₹1,00,000
+
+Entry price = ₹500
+
+Quantity = 200 shares
+
+Stop-loss = ₹487.50
+
+Risk per share = ₹12.50
+
+Total theoretical risk = ₹2,500
+
+Portfolio risk = 0.5%
+</code></pre>
+<p>If the stock moves 40% and the entire position is held:</p>
+<pre><code class="language-text">Gross profit = ₹40,000
+
+Portfolio contribution = 8%
+</code></pre>
+<p>This illustrates the asymmetry he seeks.</p>
+<p>It does not account for partial profit-taking, taxes, trading costs, liquidity or price gaps.</p>
+<h3>21.4 Total portfolio exposure</h3>
+<p>If five positions are each allocated 20% of capital, with a 2.5% stop:</p>
+<pre><code class="language-text">Total capital deployed = 100%
+
+Combined initial theoretical stop risk
+= 5 × 0.5%
+= 2.5% of portfolio
+</code></pre>
+<p>This is a mathematical implication of his examples, not an explicitly stated maximum portfolio-risk rule.</p>
+<p>Correlated small-cap positions could experience substantially larger losses during a market-wide gap down.</p>
+<hr/>
+<h2 id="s22">22. Market regime identification</h2>
+<p><a href="https://www.youtube.com/watch?v=jE-fFzyElEM&amp;t=1791s"><strong>Timestamp: 29:51–31:16</strong></a></p>
+<p>He does not blindly trade the system in every market environment.</p>
+<p>He evaluates whether the market is conducive to his strategy.</p>
+<h3>22.1 How does he identify a strong market?</h3>
+<p>He looks for:</p>
+<ul>
+<li>Increasing numbers of valid setups.</li>
+<li>A growing watchlist.</li>
+<li>Stocks producing meaningful movements.</li>
+<li>Successful recent trades.</li>
+<li>The broader index trading above its 20-period moving average.</li>
+</ul>
+<h3>22.2 How does he identify a weak market?</h3>
+<p>He looks for:</p>
+<ul>
+<li>Fewer opportunities.</li>
+<li>Fewer valid setups.</li>
+<li>Smaller breakout movements.</li>
+<li>A watchlist that stops growing.</li>
+<li>Deteriorating recent trade performance.</li>
+<li>The broader index trading below its 20-period moving average.</li>
+</ul>
+<p>He specifically refers to the 20 SMA when discussing improving conditions.</p>
+<p>He does not specify whether he uses Nifty 50, Nifty 500, Nifty Midcap or another index.</p>
+<h3>22.3 His most important market indicator</h3>
+<p>The availability and quality of his own setups.</p>
+<p>He argues that traders do not need an elaborate definition of a bear market.</p>
+<p>When the market becomes unfavourable:</p>
+<ul>
+<li>Your setups disappear.</li>
+<li>Your existing setups become weaker.</li>
+<li>Your winners stop moving as far.</li>
+<li>Your trades stop working.</li>
+</ul>
+<p>The market communicates its condition through the system itself.</p>
+<hr/>
+<h2 id="s23">23. What he does in a weak or bear market</h2>
+<p><a href="https://www.youtube.com/watch?v=jE-fFzyElEM&amp;t=1813s"><strong>Timestamp: 30:13–31:16</strong></a></p>
+<p>He does not fundamentally change his trading strategy.</p>
+<p>He changes his exposure.</p>
+<p>His preferred approach is:</p>
+<p><strong>Do not trade when market conditions are bad.</strong></p>
+<p>If he continues trading, he significantly reduces the amount of capital deployed.</p>
+<h3>His example</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Market environment</th>
+<th style="text-align: right;">Active capital</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Normal conditions</td>
+<td style="text-align: right;">₹5,00,000</td>
+</tr>
+<tr>
+<td>Weak conditions</td>
+<td style="text-align: right;">₹1,00,000–₹2,00,000</td>
+</tr>
+<tr>
+<td>Reduction</td>
+<td style="text-align: right;">60–80%</td>
+</tr>
+</tbody>
+</table></div>
+<p>He continues using the same underlying setup and entry principles.</p>
+<p>He does not describe switching to:</p>
+<ul>
+<li>Short selling.</li>
+<li>Options buying.</li>
+<li>Intraday scalping.</li>
+<li>A completely different bear-market strategy.</li>
+</ul>
+<p>He prefers to protect capital and wait.</p>
+<h3>When does he return to normal exposure?</h3>
+<p>He looks for several signs:</p>
+<ol>
+<li>More setups are appearing.</li>
+<li>Market conditions are improving.</li>
+<li>The index has moved above its 20 SMA.</li>
+<li>His recent trades are working well.</li>
+</ol>
+<p>Once those conditions improve, he returns to his regular trading capital.</p>
+<p>He does not specify an exact number of profitable trades or a precise exposure-restoration schedule.</p>
+<hr/>
+<h2 id="s24">24. Drawdown management</h2>
+<p><a href="https://www.youtube.com/watch?v=jE-fFzyElEM&amp;t=1876s"><strong>Timestamp: 31:16–33:10</strong></a></p>
+<p>This is another extremely important component of the system.</p>
+<p>He has rules not just for individual trades, but also for the account itself.</p>
+<h3>24.1 First response to a losing streak</h3>
+<p>Stop the bleeding.</p>
+<p>He immediately focuses on reducing position size.</p>
+<p>His example:</p>
+<pre><code class="language-text">Normal trading capital = ₹5,00,000
+
+Reduced trading capital = ₹2,50,000
+</code></pre>
+<p>That is an approximately 50% reduction.</p>
+<p>He then takes a few more trades with the smaller capital base.</p>
+<h3>24.2 If performance remains poor</h3>
+<p>If the smaller trades continue to perform badly, he recommends taking a complete break.</p>
+<p>He mentions:</p>
+<p><strong>One to two months away from the market.</strong></p>
+<p>During that break:</p>
+<ul>
+<li>Stop trading.</li>
+<li>Stop continuously watching the market.</li>
+<li>Review previous trades.</li>
+<li>Analyse mistakes.</li>
+<li>Investigate emotional decision-making.</li>
+<li>Investigate revenge trading.</li>
+<li>Check whether the system was followed.</li>
+</ul>
+<h3>24.3 Personal responsibility</h3>
+<p>He rejects the tendency to blame the market for every loss.</p>
+<p>His reasoning is that even when market conditions are poor, the trader is responsible for choosing how much risk to take.</p>
+<p>If the market is clearly unfavourable and you continue trading with full exposure, your exposure decision is your responsibility.</p>
+<hr/>
+<h2 id="s25">25. Monthly loss budget</h2>
+<p><a href="https://www.youtube.com/watch?v=jE-fFzyElEM&amp;t=1937s"><strong>Timestamp: 32:17–32:57</strong></a></p>
+<p>He provides a particularly useful example of his personal risk framework.</p>
+<h3>Monthly drawdown limit: 5%</h3>
+<p>He describes setting a monthly loss budget of approximately:</p>
+<p><strong>5% of trading capital.</strong></p>
+<h3>At a 2.5% monthly loss</h3>
+<p>Once he has lost half of the monthly budget:</p>
+<ul>
+<li>He reduces his trading capital.</li>
+<li>He trades smaller for the remainder of the month.</li>
+</ul>
+<h3>At a 5% monthly loss</h3>
+<p>He stops trading for the month.</p>
+<p>No attempt to recover the losses immediately.</p>
+<p>No increasing position size.</p>
+<p>No revenge trading.</p>
+<h3>Example with ₹5 lakh</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Monthly account loss</th>
+<th style="text-align: right;">Rupee loss</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Less than 2.5%</td>
+<td style="text-align: right;">Less than ₹12,500</td>
+<td>Normal risk, subject to market conditions</td>
+</tr>
+<tr>
+<td>2.5%</td>
+<td style="text-align: right;">₹12,500</td>
+<td>Reduce capital</td>
+</tr>
+<tr>
+<td>5%</td>
+<td style="text-align: right;">₹25,000</td>
+<td>Stop trading for the month</td>
+</tr>
+</tbody>
+</table></div>
+<p>He presents 5% and 2.5% as an example of his framework; the transcript does not establish whether these exact values are permanent across all accounts.</p>
+<hr/>
+<h2 id="s26">26. Consecutive loss circuit breaker</h2>
+<p><a href="https://www.youtube.com/watch?v=jE-fFzyElEM&amp;t=1966s"><strong>Timestamp: 32:46–33:10</strong></a></p>
+<p>He also suggests an alternative rule based on consecutive losses.</p>
+<p>For example:</p>
+<pre><code class="language-text">If 10 consecutive trades are losses:
+    Stop trading
+</code></pre>
+<p>The break could last:</p>
+<ul>
+<li>Two weeks.</li>
+<li>The remainder of the month.</li>
+</ul>
+<p>He presents this as a possible rule traders can create for themselves, rather than definitively confirming that he personally applies exactly ten consecutive losses alongside the monthly budget.</p>
+<h3>Why these circuit breakers matter</h3>
+<p>Without them, a trader may continue losing throughout a difficult market period.</p>
+<p>When the next bull market finally arrives, the trader may spend the entire favourable period simply recovering previous losses.</p>
+<p>His goal is to enter favourable conditions with capital intact.</p>
+<hr/>
+<h2 id="s27">27. His trading psychology</h2>
+<p>Several of his rules are designed to address specific psychological problems.</p>
+<h3>27.1 FOMO</h3>
+<p><strong>Solution:</strong> Limit the actionable watchlist to five or six stocks.</p>
+<p>You cannot capture every market movement.</p>
+<p>Do not attempt to.</p>
+<h3>27.2 Fear of losing profits</h3>
+<p><strong>Solution:</strong> Give trades at least the initial three days to prove themselves, unless the stop is hit.</p>
+<p>Do not close a potential major winner merely because the first day was profitable.</p>
+<h3>27.3 Greed near the top</h3>
+<p><strong>Solution:</strong> Understand the typical magnitude of an Indian equity swing.</p>
+<p>Begin selling as the stock reaches its upper movement range rather than demanding the final few percentage points.</p>
+<h3>27.4 Attachment to existing holdings</h3>
+<p><strong>Solution:</strong> Pretend you do not own the stock.</p>
+<p>Would you still buy it today?</p>
+<p>This helps determine whether pyramiding is justified.</p>
+<h3>27.5 Revenge trading</h3>
+<p><strong>Solution:</strong> Reduce capital, enforce monthly loss limits and take complete breaks when necessary.</p>
+<h3>27.6 Overtrading</h3>
+<p><strong>Solution:</strong> Use daily and hourly timeframes instead of continuously searching for smaller-timeframe opportunities.</p>
+<h3>27.7 Excessive market involvement</h3>
+<p><strong>Solution:</strong> Build a system where the stock either demonstrates strength relatively quickly or hits a tight stop-loss.</p>
+<h3>27.8 Blaming external factors</h3>
+<p><strong>Solution:</strong> Take responsibility for position sizing, market exposure and adherence to rules.</p>
+<hr/>
+<h2 id="s28">28. Automation and discretion</h2>
+<p><a href="https://www.youtube.com/watch?v=jE-fFzyElEM&amp;t=1990s"><strong>Timestamp: 33:10–34:43</strong></a></p>
+<p>The interviewer asks him whether his system can be automated using algorithms or AI.</p>
+<p>His response makes an important distinction between <strong>systematic trading and automated trading</strong>.</p>
+<h3>He considers his system systematic</h3>
+<p>He has defined rules for:</p>
+<ul>
+<li>Finding stocks.</li>
+<li>Identifying setups.</li>
+<li>Entering positions.</li>
+<li>Managing risk.</li>
+<li>Adding to positions.</li>
+<li>Exiting positions.</li>
+<li>Reducing exposure.</li>
+</ul>
+<h3>He does not personally automate it</h3>
+<p>His reasons include:</p>
+<ul>
+<li>He does not receive trading opportunities every day.</li>
+<li>The system already requires relatively little effort.</li>
+<li>He relies on experience and intuition to recognise changing market conditions.</li>
+<li>He enjoys retaining discretion.</li>
+<li>He does not feel an immediate need to automate execution.</li>
+</ul>
+<p>He acknowledges that someone with sufficient knowledge could attempt automation.</p>
+<p>He specifically considers the Strong Start entry suitable for automation.</p>
+<p>He also mentions the possibility of monitoring changing market conditions through market breadth.</p>
+<p>He does not provide a precise breadth indicator or threshold.</p>
+<hr/>
+<h2 id="s29">29. His complete daily operating procedure</h2>
+<p>The following is my reconstruction of how all his individual explanations fit into one practical workflow.</p>
+<p>The sequence is derived from the interview; he does not provide an exact minute-by-minute daily schedule.</p>
+<h3>Phase A — Stock discovery</h3>
+<ul>
+<li>☐ Restrict the universe to small and mid caps.</li>
+<li>☐ Run the high-volume scanner.</li>
+<li>☐ Identify stocks trading above ₹30.</li>
+<li>☐ Identify stocks up more than 3%.</li>
+<li>☐ Check relative volume around 3× or greater.</li>
+<li>☐ Check minimum volume of 200,000 shares.</li>
+<li>☐ Add qualifying stocks to the master watchlist.</li>
+<li>☐ Stop scanning when the list reaches approximately 100 stocks.</li>
+</ul>
+<h3>Phase B — Daily watchlist review</h3>
+<ul>
+<li>☐ Check previously discovered stocks.</li>
+<li>☐ Identify stocks with established upward momentum.</li>
+<li>☐ Check whether price is consolidating.</li>
+<li>☐ Check whether trading volume has dried up.</li>
+<li>☐ Look for approximately 80–90% volume contraction.</li>
+<li>☐ Look for narrow daily candles.</li>
+<li>☐ Check whether price is near a rising 20-period MA.</li>
+<li>☐ Identify stocks approaching potential breakouts.</li>
+<li>☐ Evaluate existing holdings for additional entries.</li>
+<li>☐ Select no more than five or six actionable stocks for tomorrow.</li>
+</ul>
+<h3>Phase C — Pre-market risk assessment</h3>
+<ul>
+<li>☐ Check broader market direction.</li>
+<li>☐ Check the index relative to its 20-period moving average.</li>
+<li>☐ Check whether the number of setups is increasing or decreasing.</li>
+<li>☐ Review recent trade performance.</li>
+<li>☐ Check monthly drawdown.</li>
+<li>☐ Determine whether normal, reduced or zero exposure is appropriate.</li>
+<li>☐ Check available capital and risk capacity.</li>
+</ul>
+<h3>Phase D — Opening session</h3>
+<ul>
+<li>☐ Observe the first three to five minutes.</li>
+<li>☐ Do not immediately enter.</li>
+<li>☐ Check whether the stock opened above the previous close.</li>
+<li>☐ Check whether opening price is approximately equal to the low.</li>
+<li>☐ Check whether the previous day's high is being crossed.</li>
+<li>☐ Enter a valid Strong Start breakout.</li>
+<li>☐ Place the stop-loss at the day's low.</li>
+<li>☐ Avoid chasing materially beyond the intended entry.</li>
+</ul>
+<h3>Phase E — Later session</h3>
+<ul>
+<li>☐ Review shortlisted stocks that failed to produce a Strong Start.</li>
+<li>☐ Examine the 60-minute chart.</li>
+<li>☐ Look for successively smaller contractions.</li>
+<li>☐ Check whether volatility is compatible with a 2–3% stop.</li>
+<li>☐ Identify the latest contraction high.</li>
+<li>☐ Wait for a valid VCP 60 breakout.</li>
+<li>☐ Enter only when triggered.</li>
+<li>☐ Place the protective stop below the relevant structure.</li>
+</ul>
+<h3>Phase F — Trade management</h3>
+<ul>
+<li>☐ Assume the trade could become a major winner.</li>
+<li>☐ Respect the stop-loss.</li>
+<li>☐ Avoid unnecessary interference during the first three days.</li>
+<li>☐ Resist the temptation to prematurely book profits.</li>
+<li>☐ Monitor whether the stock is demonstrating strength.</li>
+<li>☐ Identify new bases and potential add-on opportunities.</li>
+<li>☐ Raise earlier stop-losses as the stock advances and confirms new structures.</li>
+</ul>
+<h3>Phase G — Pyramiding</h3>
+<ul>
+<li>☐ Pretend the stock is not already owned.</li>
+<li>☐ Ask whether the current setup is independently worth buying.</li>
+<li>☐ Check whether meaningful upside remains.</li>
+<li>☐ Require another valid entry trigger.</li>
+<li>☐ Prioritise a proven winner over a new stock when appropriate.</li>
+<li>☐ Protect the earlier position before increasing exposure.</li>
+</ul>
+<h3>Phase H — Exits</h3>
+<ul>
+<li>☐ Measure the stock's advance from the relevant swing reference.</li>
+<li>☐ Prepare sell orders as the stock approaches a 40% movement.</li>
+<li>☐ Sell aggressively into strength.</li>
+<li>☐ Reduce approximately 70–80% of the position.</li>
+<li>☐ Retain approximately 20–30% as a runner.</li>
+<li>☐ Use a shorter moving average to trail the remaining position.</li>
+<li>☐ Exit the remainder if the stock reaches the upper movement range around 60%.</li>
+</ul>
+<h3>Phase I — Account protection</h3>
+<ul>
+<li>☐ Reduce exposure when setups become scarce.</li>
+<li>☐ Reduce capital after a losing streak.</li>
+<li>☐ Reduce trading size at approximately 2.5% monthly loss.</li>
+<li>☐ Stop trading at approximately 5% monthly loss.</li>
+<li>☐ Consider a consecutive loss circuit breaker.</li>
+<li>☐ Take a complete break if reduced exposure does not improve performance.</li>
+<li>☐ Review rule violations and emotional decisions.</li>
+</ul>
+<hr/>
+<h2 id="s30">30. Complete system in pseudocode</h2>
+<p>This is a conceptual representation of his system, not a fully backtestable implementation. Discretionary concepts have deliberately been left as named conditions rather than inventing precise thresholds.</p>
+<pre><code class="language-python">MASTER_WATCHLIST_SIZE = 100
+DAILY_WATCHLIST_SIZE = 6
+
+MIN_PRICE = 30
+MIN_DAILY_CHANGE = 0.03
+MIN_RELATIVE_VOLUME = 3
+MIN_VOLUME = 200_000
+
+NORMAL_ALLOCATION = 0.20
+
+PREFERRED_STOP_RANGE = (0.02, 0.03)
+
+ENTRY_TOLERANCE = 0.005
+OPEN_LOW_TOLERANCE = 0.005
+
+MONTHLY_REDUCTION_LEVEL = 0.025
+MONTHLY_STOP_LEVEL = 0.05
+
+
+# -------------------------------------
+# 1. MARKET AND ACCOUNT RISK
+# -------------------------------------
+
+if monthly_loss &gt;= MONTHLY_STOP_LEVEL:
+    stop_trading_for_month()
+
+elif monthly_loss &gt;= MONTHLY_REDUCTION_LEVEL:
+    reduce_trading_capital()
+
+if market_conditions_are_weak():
+    reduce_capital_or_stop_trading()
+
+
+# -------------------------------------
+# 2. STOCK DISCOVERY
+# -------------------------------------
+
+if master_watchlist_needs_rebuilding():
+
+    for stock in small_and_midcap_universe:
+
+        if (
+            stock.price &gt;= MIN_PRICE
+            and stock.daily_change &gt; MIN_DAILY_CHANGE
+            and stock.relative_volume &gt;= MIN_RELATIVE_VOLUME
+            and stock.volume &gt;= MIN_VOLUME
+        ):
+            add_to_master_watchlist(stock)
+
+        if len(master_watchlist) &gt;= 100:
+            break
+
+
+# -------------------------------------
+# 3. SETUP IDENTIFICATION
+# -------------------------------------
+
+for stock in master_watchlist:
+
+    if (
+        stock.has_prior_strength
+        and stock.has_prior_high_volume
+        and stock.is_consolidating
+        and stock.volume_has_dried_up
+        and stock.volatility_has_contracted
+        and stock.is_tight_near_rising_ma20
+    ):
+        consider_for_next_day(stock)
+
+
+actionable_watchlist = shortlist_best_setups(
+    maximum_stocks=6
+)
+
+
+# -------------------------------------
+# 4. STRONG START ENTRY
+# -------------------------------------
+
+observe_first_five_minutes()
+
+for stock in actionable_watchlist:
+
+    strong_start = (
+        stock.open &gt; stock.previous_close
+        and stock.current_price &gt; stock.previous_high
+    )
+
+    preferred_confirmation = (
+        (stock.open - stock.day_low) / stock.open
+        &lt;= OPEN_LOW_TOLERANCE
+    )
+
+    if strong_start and sufficient_risk_capacity():
+
+        evaluate_opening_strength(
+            stock,
+            preferred_confirmation
+        )
+
+        if entry_is_acceptable(stock):
+            enter_position(stock)
+            set_stop(stock.day_low)
+
+
+# -------------------------------------
+# 5. VCP 60 ENTRY
+# -------------------------------------
+
+for stock in remaining_actionable_stocks:
+
+    if (
+        stock.hourly_contractions_are_shrinking
+        and stock.latest_contraction
+            &lt; intended_stop_distance
+        and stock.breaks_latest_contraction_high
+        and sufficient_risk_capacity()
+    ):
+        enter_position(stock)
+
+        set_stop(
+            relevant_contraction_or_bar_low(stock)
+        )
+
+
+# -------------------------------------
+# 6. POSITION MANAGEMENT
+# -------------------------------------
+
+for position in open_positions:
+
+    if position.stop_loss_triggered:
+        exit_position(position)
+        continue
+
+    if position.trading_days_held &lt;= 3:
+        avoid_unnecessary_profit_taking(position)
+
+    if position.forms_new_valid_setup:
+
+        if would_buy_as_new_position(position):
+
+            if position.has_remaining_upside:
+
+                if new_entry_trigger_confirmed(position):
+
+                    raise_previous_stop(position)
+
+                    if sufficient_risk_capacity():
+                        add_to_position(position)
+
+
+# -------------------------------------
+# 7. PROFIT MANAGEMENT
+# -------------------------------------
+
+for position in open_positions:
+
+    swing_move = calculate_move_from_swing_reference(
+        position
+    )
+
+    if swing_move &gt;= 0.38:
+        prepare_profit_booking(position)
+
+    if swing_move &gt;= 0.40:
+
+        if not position.major_profit_already_booked:
+
+            exit_majority_of_position(
+                position,
+                approximate_fraction=0.75
+            )
+
+            trail_remaining_position(
+                position,
+                moving_average_period=5
+            )
+
+    if swing_move &gt;= 0.60:
+        exit_remaining_position(position)
+</code></pre>
+<hr/>
+<h2 id="s31">31. What he does not fully specify</h2>
+<p>This section is important if the objective is eventually to replicate his system exactly, turn it into a scanner or build an automated trading platform.</p>
+<p>Although he provides a very comprehensive overview, the interview does not contain every parameter necessary for a deterministic implementation.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Missing or ambiguous detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Market-cap classification</td>
+<td>Exact definition of small and mid caps</td>
+</tr>
+<tr>
+<td>Relative volume</td>
+<td>Lookback period and calculation method</td>
+</tr>
+<tr>
+<td>Minimum volume</td>
+<td>Current daily volume versus average daily volume</td>
+</tr>
+<tr>
+<td>Three-month scanner</td>
+<td>Exact combination with the original filters</td>
+</tr>
+<tr>
+<td>Initial high-volume event</td>
+<td>Whether the largest event or most recent event is used</td>
+</tr>
+<tr>
+<td>Volume contraction</td>
+<td>Single-day volume versus average volume</td>
+</tr>
+<tr>
+<td>Volume contraction threshold</td>
+<td>Whether 80–90% is mandatory or illustrative</td>
+</tr>
+<tr>
+<td>Consolidation</td>
+<td>Minimum and maximum duration</td>
+</tr>
+<tr>
+<td>Base depth</td>
+<td>Maximum acceptable daily correction</td>
+</tr>
+<tr>
+<td>Tight daily candles</td>
+<td>Exact percentage or ATR-based definition</td>
+</tr>
+<tr>
+<td>Moving average</td>
+<td>20 EMA versus 20 SMA in different contexts</td>
+</tr>
+<tr>
+<td>Moving-average proximity</td>
+<td>Maximum distance allowed from the moving average</td>
+</tr>
+<tr>
+<td>Moving-average slope</td>
+<td>Exact definition of rising</td>
+</tr>
+<tr>
+<td>Strong Start</td>
+<td>Maximum acceptable opening gap</td>
+</tr>
+<tr>
+<td>Strong Start timing</td>
+<td>Whether breakout must occur before exactly 9:20 AM</td>
+</tr>
+<tr>
+<td>Open equals low</td>
+<td>Whether this is mandatory or only preferred</td>
+</tr>
+<tr>
+<td>Entry tolerance</td>
+<td>Whether 0.5% is a strict upper limit</td>
+</tr>
+<tr>
+<td>VCP contractions</td>
+<td>Minimum number of contractions</td>
+</tr>
+<tr>
+<td>VCP pivot</td>
+<td>Exact algorithm for identifying the breakout high</td>
+</tr>
+<tr>
+<td>VCP stop-loss</td>
+<td>Priority between day low, bar low and contraction low</td>
+</tr>
+<tr>
+<td>Maximum trade risk</td>
+<td>Whether a 3% stop is a hard maximum</td>
+</tr>
+<tr>
+<td>Failed setup</td>
+<td>Exact invalidation criteria before entry</td>
+</tr>
+<tr>
+<td>Re-entry</td>
+<td>Whether stopped-out stocks can be traded again immediately</td>
+</tr>
+<tr>
+<td>First three days</td>
+<td>Exact handling of exceptional moves during that period</td>
+</tr>
+<tr>
+<td>Pyramiding size</td>
+<td>Percentage allocated to each additional entry</td>
+</tr>
+<tr>
+<td>Pyramiding frequency</td>
+<td>Maximum permitted additions</td>
+</tr>
+<tr>
+<td>Maximum concentration</td>
+<td>Maximum combined allocation in one stock after pyramiding</td>
+</tr>
+<tr>
+<td>Stop adjustment</td>
+<td>Exact level to which the previous stop is raised</td>
+</tr>
+<tr>
+<td>Swing reference</td>
+<td>Exact definition of the low used to measure a swing</td>
+</tr>
+<tr>
+<td>Partial exits</td>
+<td>Exact price levels and quantities</td>
+</tr>
+<tr>
+<td>Trailing average</td>
+<td>5 EMA versus 5 SMA</td>
+</tr>
+<tr>
+<td>Trailing exit</td>
+<td>Intraday breach versus closing-price confirmation</td>
+</tr>
+<tr>
+<td>Market index</td>
+<td>Which index determines the market regime</td>
+</tr>
+<tr>
+<td>Market breadth</td>
+<td>Exact breadth calculations and thresholds</td>
+</tr>
+<tr>
+<td>Portfolio risk</td>
+<td>Maximum combined open-position risk</td>
+</tr>
+<tr>
+<td>Sector exposure</td>
+<td>Maximum exposure to correlated sectors</td>
+</tr>
+<tr>
+<td>Monthly drawdown</td>
+<td>Starting equity versus monthly peak equity</td>
+</tr>
+<tr>
+<td>Trading costs</td>
+<td>Slippage, brokerage and taxes</td>
+</tr>
+<tr>
+<td>Event risk</td>
+<td>Earnings, corporate announcements and overnight gaps</td>
+</tr>
+<tr>
+<td>Performance</td>
+<td>Verified win rate, expectancy, CAGR and historical drawdown</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are not necessarily weaknesses in his personal trading. Many of them may be decisions he makes visually or through experience.</p>
+<p>But they prevent someone from claiming to have replicated his exact system merely by converting the interview into code.</p>
+<hr/>
+<h2 id="s32">32. All numerical parameters in one place</h2>
+<p>This is the condensed reference sheet extracted from the interview.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trading universe</td>
+<td>Small and mid caps</td>
+</tr>
+<tr>
+<td>Minimum stock price</td>
+<td>₹30</td>
+</tr>
+<tr>
+<td>Minimum daily gain</td>
+<td>&gt; 3%</td>
+</tr>
+<tr>
+<td>Relative volume</td>
+<td>Approximately 3×</td>
+</tr>
+<tr>
+<td>Minimum volume</td>
+<td>200,000 shares</td>
+</tr>
+<tr>
+<td>Alternative three-month performance</td>
+<td>≥ 30%</td>
+</tr>
+<tr>
+<td>Master watchlist</td>
+<td>100 stocks</td>
+</tr>
+<tr>
+<td>Watchlist rebuild example</td>
+<td>40–50 damaged setups</td>
+</tr>
+<tr>
+<td>Daily actionable watchlist</td>
+<td>5–6 stocks</td>
+</tr>
+<tr>
+<td>Typical discovery-to-setup period</td>
+<td>1–2 months</td>
+</tr>
+<tr>
+<td>Desired volume reduction</td>
+<td>80–90%</td>
+</tr>
+<tr>
+<td>Main moving average</td>
+<td>20-period</td>
+</tr>
+<tr>
+<td>Tight daily candles mentioned</td>
+<td>Last 2–3 days</td>
+</tr>
+<tr>
+<td>Primary timeframe</td>
+<td>Daily</td>
+</tr>
+<tr>
+<td>Secondary timeframe</td>
+<td>60-minute</td>
+</tr>
+<tr>
+<td>Opening observation period</td>
+<td>3–5 minutes</td>
+</tr>
+<tr>
+<td>Open-to-low tolerance</td>
+<td>Approximately 0.5%</td>
+</tr>
+<tr>
+<td>Entry execution tolerance</td>
+<td>Approximately 0.5%</td>
+</tr>
+<tr>
+<td>Earlier VCP contraction example</td>
+<td>7.28%</td>
+</tr>
+<tr>
+<td>Later VCP contraction example</td>
+<td>2.2–2.5%</td>
+</tr>
+<tr>
+<td>Typical stock stop-loss discussed</td>
+<td>2–3%</td>
+</tr>
+<tr>
+<td>Initial non-interference period</td>
+<td>3 trading days</td>
+</tr>
+<tr>
+<td>Typical losing trade duration</td>
+<td>1–2 days</td>
+</tr>
+<tr>
+<td>Typical winning trade duration</td>
+<td>2–4 weeks</td>
+</tr>
+<tr>
+<td>Extended holding period</td>
+<td>Occasionally 2 months</td>
+</tr>
+<tr>
+<td>Big winners per 10 trades</td>
+<td>Approximately 2–3</td>
+</tr>
+<tr>
+<td>Average swing observation</td>
+<td>20–25%</td>
+</tr>
+<tr>
+<td>Strong small/mid-cap move</td>
+<td>40–50%</td>
+</tr>
+<tr>
+<td>Upper swing range</td>
+<td>50–60%</td>
+</tr>
+<tr>
+<td>Exit preparation</td>
+<td>Approximately 38% movement</td>
+</tr>
+<tr>
+<td>Major profit booking</td>
+<td>40–50% movement</td>
+</tr>
+<tr>
+<td>Major position reduction</td>
+<td>70–80%</td>
+</tr>
+<tr>
+<td>Remaining runner</td>
+<td>20–30%</td>
+</tr>
+<tr>
+<td>Shorter trailing moving average</td>
+<td>5-period</td>
+</tr>
+<tr>
+<td>Remaining position exit</td>
+<td>Around 60% movement</td>
+</tr>
+<tr>
+<td>Typical simultaneous positions</td>
+<td>4–5</td>
+</tr>
+<tr>
+<td>Suggested allocation</td>
+<td>15–20%</td>
+</tr>
+<tr>
+<td>His usual allocation</td>
+<td>20%</td>
+</tr>
+<tr>
+<td>Higher concentrated allocation</td>
+<td>20–25%</td>
+</tr>
+<tr>
+<td>Portfolio loss discussed per losing trade</td>
+<td>0.5–1%</td>
+</tr>
+<tr>
+<td>Weak-market active capital</td>
+<td>20–40% of normal in his example</td>
+</tr>
+<tr>
+<td>Losing-streak capital reduction</td>
+<td>50% in his example</td>
+</tr>
+<tr>
+<td>Monthly loss budget</td>
+<td>5% in his example</td>
+</tr>
+<tr>
+<td>Monthly risk reduction</td>
+<td>At 2.5% loss</td>
+</tr>
+<tr>
+<td>Monthly trading halt</td>
+<td>At 5% loss</td>
+</tr>
+<tr>
+<td>Alternative consecutive loss limit</td>
+<td>10 trades</td>
+</tr>
+<tr>
+<td>Suggested short trading break</td>
+<td>2 weeks</td>
+</tr>
+<tr>
+<td>Extended break after poor performance</td>
+<td>1–2 months</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h2 id="s33">33. What I believe is the real edge of his system</h2>
+<p>After going through the complete interview, I would not describe his system as merely a volume breakout strategy or a VCP strategy.</p>
+<p>The entry setup is only one component.</p>
+<p>His system combines seven separate ideas.</p>
+<h4>1. Early momentum discovery</h4>
+<p>Find stocks experiencing unusual buying activity before they become obvious entry opportunities.</p>
+<h4>2. Patient setup development</h4>
+<p>Wait weeks for those stocks to mature rather than chasing the initial excitement.</p>
+<h4>3. Volatility compression</h4>
+<p>Wait until the stock becomes tight enough to justify a small, structurally meaningful stop-loss.</p>
+<h4>4. Confirmation-based entry</h4>
+<p>Enter only when the stock begins demonstrating renewed strength through Strong Start or VCP 60.</p>
+<h4>5. Asymmetric trade management</h4>
+<p>Lose small when wrong, but give potentially exceptional winners enough time to develop.</p>
+<h4>6. Concentration and pyramiding</h4>
+<p>Allocate meaningful capital to high-quality opportunities and add to stocks that continue proving themselves.</p>
+<h4>7. Adaptive exposure and capital preservation</h4>
+<p>Reduce risk during unfavourable markets and losing streaks so that capital remains available when the market improves.</p>
+<hr/>
+<h3>The entire system in one paragraph</h3>
+<p>Manas Arora identifies strong small- and mid-cap stocks through exceptional upward trading volume, adds them to a limited watchlist and waits approximately one to two months for price and volume to contract near a rising 20-period moving average. Once the stock becomes sufficiently tight, he enters through either a Strong Start breakout or a 60-minute volatility contraction breakout, generally using a 2–3% structural stop-loss. He concentrates approximately 20% of capital in a position, avoids unnecessary interference during the first three days, adds to proven winners through independent new setups, raises earlier stop-losses to control portfolio risk and begins selling aggressively when the stock's underlying swing approaches 40–50%. He trails a smaller remaining position for an extended move, reduces exposure when market conditions deteriorate and employs account-level loss limits to preserve capital.</p>
+<p><strong>The defining characteristic of his system is not finding stocks that can go up 50%. It is finding situations where he can participate in a potential 50% movement while initially risking only around 2–3% on the stock.</strong></p>
+<p>Source: <a href="https://www.youtube.com/watch?v=jE-fFzyElEM">Original interview</a> · <a href="./timestamped.txt">Full timestamped English transcript</a></p></article></main><script>if(matchMedia('(max-width:820px)').matches)document.querySelector('details').open=false</script></html>

@@ -1,0 +1,773 @@
+[00:00] So compared to other trading styles, how much time would this require?
+
+[00:03] Compared with trading futures and options, swing trading takes much less effort. In fact, it pays to be away from the screen. I enter a trade and leave it alone for two or three days. By then, I’ll either see a result or be out of the trade. That’s how I do it. It takes much less screen time than trading derivatives, though you do need to be more involved than you would be with investing. For me, it’s less effort for more reward. This principle applies to every time frame: five minutes, 30 minutes, an hour, a week or a month. I use the hourly chart because shorter time frames turn up more trades, and that’s not my goal. [music] With the tight stops I use, either the stock hits my stop that same day or the next, or it starts making a strong, explosive move. I don’t end up holding a stock that does nothing for ten days.
+
+[00:44] If you want to trade while working full-time or take an active part in the markets without being glued to your screen around the clock, this video is for you. Today we’re diving into swing trading. How do you get started, from selecting stocks to actively managing your positions? And how do you stay consistent? Joining us to answer these questions is Manas Arora, who has over 15 years of experience in the Indian markets. Let’s start with the basics. What exactly is swing trading, and who is it best suited to?
+
+[01:14] Stocks move in steps. A stock might rise 40% or 50%, or perhaps 20%, and then pause. After that pause…
+
+[01:26] Mhm.
+
+[01:27] …it may resume its uptrend. Swing trading means capturing that upward move and getting out just as the next pause is about to begin. You see this in stocks, commodities and just about any other instrument. Prices don’t go up tenfold in a straight line. They rise in steps, pausing along the way. So who should consider swing trading? It can give you opportunities to capture bigger moves…
+
+[02:01] Right.
+
+[02:02] …than long-term investing. It suits people who want to put their capital back to work more quickly and find more opportunities. A small account…
+
+[02:13] Right.
+
+[02:13] …can do well. One advantage of a small account is that you can also trade stocks with relatively low liquidity. The trade-off is that it takes more time. If you’re too busy to give trading any attention, swing trading isn’t for you.
+
+[02:32] Trading futures and options or scalping requires a lot of screen time. How does swing trading compare? What are the benefits, and how much time does it take?
+
+[02:45] Compared with trading futures and options, it takes much less effort because…
+
+[02:50] Hmmm
+
+[02:51] in fact it pays you to be away from the screen. You take your trade, leave it alone for two three days and then it'll give you the result or you'll be out of it. This is what I follow. So screen time is definitely way less
+
+[03:03] Hmmm Okay.
+
+[03:04] Compared with investing, you need to be more involved. But compared with trading derivatives, it’s…
+
+[03:10] More? Hmm.
+
+[03:11] Less effort and more reward.
+
+[03:13] Right. Realistically, what percentage move can a swing trader expect?
+
+[03:19] In the Indian stock market, I’d say a stock moves about 20% to 25% on average in a single swing.
+
+[03:27] Hmmm
+
+[03:28] Small- and mid-cap stocks can move as much as 50% to 60%. That’s about the upper end of what you can get in a month or two.
+
+[03:38] Hmmm
+
+[03:38] As you approach that upper limit, remember that you’re unlikely to get much more out of a single swing in the Indian market. You need to start exiting.
+
+[03:46] Okay.
+
+[03:46] When a stock is already close to that upper limit, you start thinking it’ll go up…
+
+[03:53] Hmmm Hmmm
+
+[03:54] uh further from here and the greed comes in. You don't want to close the trade. But go and study all stocks in Indian market that is the upside is where you need to sell into strength
+
+[04:05] Right.
+
+[04:05] and not sell into weakness.
+
+[04:06] Do you also include small- and mid-cap stocks on your watchlist, or…?
+
+[04:12] I only trade small and mid
+
+[04:14] Okay
+
+[04:14] because this is where you get 40, 50% move. You will not find 40, 50% move in a month or two in any large cap. Very unlikely.
+
+[04:22] Hmmm
+
+[04:22] Uh so you have more odds there.
+
+[04:25] Okay. How do you start screening stocks? What criteria do you use to select them?
+
+[04:34] Hmmm See there are many ways to scan and most scans will give you names which are common across all the scans. So instead of running after different scans
+
+[04:45] Okay
+
+[04:46] the one scan is where you will find every big move that has started is a volume scan.
+
+[04:51] Okay
+
+[04:51] Look at the big moves in the past. Each one started with a spike in trading volume.
+
+[04:57] Hmmm
+
+[04:58] That’s when you can start tracking the stock. I’m not saying you should buy it just because it showed up in a volume scan. People often think, “It’s in my scan, so I should buy it tomorrow.” No. On average, the setup takes another month or two to develop. If you spot a stock in January, the setup might not be ready until February or March.
+
+[05:15] Okay. Do you also look for volume divergence when deciding whether to take a trade?
+
+[05:22] Uh so I what I look for is today if there is a big volume
+
+[05:26] Hmmm
+
+[05:26] A month or two later, that activity will have dried up. Volume will have dropped by 80% to 90%. A stock that traded a million shares on the day I spotted it might be trading only 100,000 to 200,000 shares today.
+
+[05:38] Okay
+
+[05:38] So that's yes volume reduction
+
+[05:41] Hmmm
+
+[05:41] and then we wait for a
+
+[05:43] So you see the price is going down as well as the volume
+
+[05:45] Exactly. The volume is also coming down uh and then it comes to a point where the activity is so dead
+
+[05:51] Hmmm
+
+[05:52] that from here volatility can increase.
+
+[05:55] Okay, I see. Could you show us exactly how you build your watchlist and select stocks?
+
+[06:04] Sure. Let’s look at…
+
+[06:07] …the stock screener on TradingView. You can create a volume scan here. For example, let me show you my filters. I look for stocks priced at 30 or more…
+
+[06:23] Okay.
+
+[06:23] …that are up more than 3% today and have a relative volume of three. That means they’re trading at three times their usual volume.
+
+[06:35] Mhm.
+
+[06:36] I’ve also set a minimum daily volume of 200,000 shares. That keeps thinly traded stocks out of the results. Why require a gain of more than 3%? That rules out stocks that are falling on high volume.
+
+[06:56] Okay.
+
+[06:57] So again we don't have to get fixated with why 200 K and why three. I'll show you, I'll prove you why. We have if you have set these parameters, you get these names.
+
+[07:08] Okay.
+
+[07:09] As I mentioned, different scans often return many of the same names. Let me show you the filter I use for performance over the past three months.
+
+[07:22] Okay.
+
+[07:22] I look for stocks that are up at least 30% over the past three months. Everything else stays the same.
+
+[07:28] Mhm.
+
+[07:28] These names are on very high volume.
+
+[07:32] Right.
+
+[07:32] So you start track, you add them to your watch list and once you have 100 names in your watch list, stop scanning.
+
+[07:39] Okay.
+
+[07:39] Then track them, wait for them to set up in the coming days.
+
+[07:43] You’re bound to find a setup among those stocks, but it can take a month to develop.
+
+[07:43] You’re bound to find a setup among those stocks, but it can take a month to develop.
+
+[07:48] Mhm.
+
+[07:49] After a month, you’ll get into a cycle where something on your list is ready to trade every week.
+
+[07:54] Right.
+
+[07:54] If a market crash wipes out the setups for 40 or 50 of the 100 stocks on your list, run the whole process again. Stop once you’re back to 100.
+
+[08:07] Okay.
+
+[08:08] So the only filter that I use is volume and nothing apart from that.
+
+[08:12] Yeah, because like I said, every big move if we look at this stock also
+
+[08:16] Hm.
+
+[08:19] there are high volume
+
+[08:21] Right.
+
+[08:22] activity.
+
+[08:23] Hm.
+
+[08:23] If you don't want to be confused with several scans, stay after you're starting out, you don't have much time, then volume is one parameter that will catch all majority of the big moves.
+
+[08:34] Hm.
+
+[08:35] There’s also a scan for stocks near their 52-week highs. If you study those stocks, you’ll see that at some point their trading volume spiked. They may already have turned up in today’s volume scan.
+
+[08:46] Hm.
+
+[08:46] You need to start tracking them. So yes, volume is the main thing I look at.
+
+[08:49] We can see that you already have a lot of stocks on your watchlist. How do you decide which stock to buy and when? What’s your entry process?
+
+[08:59] Let’s go back to the volume scan we just ran.
+
+[09:02] Right.
+
+[09:03] Notice how unusually high Neogen’s trading volume was on April 22. If you’d run your scan that evening, it would have appeared on your list. As I said, these setups tend to be ready a month or two later.
+
+[09:22] Right.
+
+[09:23] A month later, on May 22, you can see how quiet trading has become. To see what I mean, look at how big the bars were at first.
+
+[09:41] Right.
+
+[09:42] A month later, the bars are tiny, right on the rising 20-period moving average. I use this line to…
+
+[09:51] Hm.
+
+[09:52] …identify the trend. If you’re a beginner and aren’t sure how to tell an uptrend from a downtrend, add this line to your chart. You can clearly see that the stock is trending upward and its trading range has narrowed considerably as it approaches the 20-period moving average.
+
+[10:04] Okay.
+
+[10:05] That’s when I know the stock is trading in a very tight range. Stocks go through two phases. One is…
+
+[10:14] uhum
+
+[10:15] …expansion, and the other is contraction. During contraction, volatility and trading activity die down. You can see that volume has fallen too. From here, volatility can pick up again…
+
+[10:26] Uhum Uhum
+
+[10:26] and it can increase on the upside or the downside.
+
+[10:29] Okay.
+
+[10:29] The likelihood is it will continue in the direction
+
+[10:34] Okay.
+
+[10:35] before that.
+
+[10:35] Uhum
+
+[10:36] So this is where the odds are high of making uh you can take a small risk and get expect a higher return from there.
+
+[10:45] Okay.
+
+[10:45] That’s what I look for. This stock showed up in my April scan, and a month later it was trading in a very tight range. The range was tight here too. I’d have considered it for the next trading day here, here and here as well. The same stock can appear on your list for three or four days in a row before you get an entry.
+
+[11:04] Okay. What exactly would trigger your entry here?
+
+[11:07] I’ve hidden all the price action on the right side of the chart. Now imagine…
+
+[11:11] Uhum
+
+[11:12] …it’s the evening of May 22 and you’ve spotted this stock.
+
+[11:16] Uhum
+
+[11:17] You can see how much the trading range has narrowed since that spike in volume.
+
+[11:22] Hmm.
+
+[11:22] As I said, I would have put it on my list here for the next trading day.
+
+[11:28] Yeah
+
+[11:28] I would have done the same on this day, on this one and again today. But when do I actually get an entry? I look for a strong start in the morning.
+
+[11:37] Okay
+
+[11:37] it should open above the closing point
+
+[11:40] Hmm.
+
+[11:41] and should take out the previous day high.
+
+[11:45] Okay.
+
+[11:45] Okay.
+
+[11:48] Okay.
+
+[11:49] If the next day’s opening price is also the low of the day…
+
+[11:54] Hmm.
+
+[11:55] then the odds are even better what it means is that the start is so strong
+
+[11:59] Hmm.
+
+[12:00] sellers are have failed to break the open of the day.
+
+[12:04] Right.
+
+[12:04] They are just not in control buyers are taking the price higher and they cross the high. So first three four five minutes you watch don't act. And after that, if you see that open and low is also same
+
+[12:16] Hmm.
+
+[12:17] or almost the same also does is fine. If it is 0.5% here and there, it's fine. And after five minutes, if you see it has a strong start and it is crossing the previous day high, you can place the bid above.
+
+[12:33] Okay.
+
+[12:33] Or if it's already above the previous day high, you can buy with the what I do is I buy with a day low stop. So next day
+
+[12:38] Okay.
+
+[12:38] this is what happened.
+
+[12:40] Hmm.
+
+[12:41] The low is almost there and it crossed the previous day high.
+
+[12:46] So you will enter at the previous
+
+[12:48] Day high, yes. I may not get the exact entry. I can place slightly higher. So anything above half a percent above this, if the actual entry is the ideal entry is 1703
+
+[13:00] Right.
+
+[13:00] I can buy half a percent above it
+
+[13:03] Okay.
+
+[13:03] because in real world you don't get the best price.
+
+[13:06] Hmm.
+
+[13:07] And then place your stop uh at the low of the day.
+
+[13:12] Okay.
+
+[13:12] And so that's how, that's why I did not get entry here. I selected in my watchlist here.
+
+[13:17] Right. For the next day.
+
+[13:18] I did not get any entry here. I did not get any entry after this also.
+
+[13:22] Hmm.
+
+[13:23] The setup was there, though. If you selected the stock on May 18, you’d look for an entry on May 19.
+
+[13:29] Hmm.
+
+[13:30] On May 20, the setup is ready again, but there’s still no entry. The setup remains valid even though you haven’t had a chance to buy. Finally, you get your entry.
+
+[13:38] Okay.
+
+[13:38] So that's how I I started tracking from 22nd April. I got my entry on 25th of May.
+
+[13:45] Right. Okay.
+
+[13:46] So
+
+[13:47] It's around 1.5.
+
+[13:47] you have to keep tracking it, yeah.
+
+[13:49] We’ve seen how the strong-start setup works, but it looks quite rare. Do you use any other entry criteria or methods?
+
+[14:01] Yes. One popular method is VCP.
+
+[14:06] Hmm. Yes.
+
+[14:07] VCP stands for volatility contraction pattern. I see it as a principle of how markets work rather than just a chart pattern. As I said, every stock goes through volatile phases and quiet phases. We look for a quiet phase in a strong stock. Here’s the same stock. You can see spikes in volume here, so it probably showed up in your scan around this time. Maybe you didn’t get an entry because there was no strong start, but the stock is still forming a base along a rising 20-period moving average. The trading range has been very tight for the last two or three days.
+
+[14:41] Hmmm
+
+[14:42] What if you don't get strong start in the morning?
+
+[14:45] Hmmm
+
+[14:45] Then what I do is on an hourly chart
+
+[14:49] Okay
+
+[14:51] this is same stock you have daily above and hourly here. And if you go to hourly you will see that
+
+[14:57] Hmmm
+
+[15:01] the stock corrected 7.28% then started going higher and now corrected only 2 and a half percent
+
+[15:12] Okay
+
+[15:13] and again making an attempt. Now I don't know whether this attempt will be successful. It may drop but let's assume that it is going to take the high.
+
+[15:21] Hmmm
+
+[15:22] At this point I will place my bid here.
+
+[15:26] Okay
+
+[15:27] Why? Because why 2.2% and why I'm ready to place a bid is because if I'm buying a stock with 3% stops then I want the volatility to be under 3% because the stock has gone so tight I cannot afford to take a 3% stop. Imagine if this I buy here with a 3% stop, the stock is already 7% loose. Sellers are still very strong. Now the sellers are losing ground.
+
+[15:49] Hmmm Hmmm
+
+[15:50] So I place my bid. If I get a strong start, fine. If I don't get it, let's say it's already 11:00 a.m. The stock never gave you strong start.
+
+[15:57] Hmmm Hmmm
+
+[15:58] And you have you see a this behavior then the bid got triggered and you buy again you you may not get the exact this price you can buy half percent above and place your stop at the low of that bar. So same stock you can see did not give a strong start.
+
+[16:18] Hmmm
+
+[16:18] You can see there's no gap up opening.
+
+[16:19] But in that, where would your stop loss be? Can you
+
+[16:22] The low of the day.
+
+[16:23] Okay.
+
+[16:24] Same, low of that bar or low of the contraction, whatever. It's still two and a half percent per average.
+
+[16:31] Right.
+
+[16:33] So this stock did not give a strong start,
+
+[16:35] Hmm.
+
+[16:36] but there was a contraction happening on a smaller frame.
+
+[16:38] Right.
+
+[16:40] And with that very tight contraction, I you can place your bid in or get in. So that's VCP 60.
+
+[16:50] Hmm.
+
+[16:50] You can apply it. It happens. This principle happens on every frame, five minute, one hour, weekly, monthly.
+
+[16:56] Okay.
+
+[16:56] I use it on hourly because if you keep going smaller frames, you'll find many trades.
+
+[17:00] Right.
+
+[17:00] I’m not looking for lots of trades. I want a small number of good ones. You can see this principle at work on five-minute, 30-minute, hourly and weekly charts. The shorter the time frame, the more trades you’ll find. I want to take fewer trades. As I said, the appeal of swing trading is less effort for more reward. With a five-minute chart, you’re putting in more effort for a smaller reward.
+
+[17:29] If you want to manage trading alongside your job, avoid the shorter time frames. That’s what I do.
+
+[17:34] Which time frames do you generally use?
+
+[17:37] So for this VCP, I'm only on 60 and if I want to see strong start, first few minutes look at daily and you can spot if there is a strong start or not.
+
+[17:45] Hmm. Okay. So only daily and hourly.
+
+[17:47] Daily and hourly, yes.
+
+[17:48] Okay, we’ve covered two ways to enter a trade. Once you’re in, how do you manage the position? Do you add to it in stages, and how do you decide when to exit?
+
+[17:59] Managing a trade takes time to learn. At first, you’re focused on the money. We’re all here to make money, but if that’s all you think about, managing a trade gets difficult. When a stock is up 10%, you start asking yourself, “Should I sell? What if I lose even that 10%?” Then it’s up 20% and you think, “I should wait. Maybe it’ll go up 50%.” When the gain drops back to 10%, you think, “I should have sold.” Those doubts are real. The only way to get better is to take trades and learn from them over time. I try to buy as a stock breaks out of a base, as I just showed you on the chart. I go into every trade thinking it could be my next 50% move.
+
+[19:00] Okay
+
+[19:00] so how will you know it is your next 50% trade you have to give first 3 days and not interfere with your trade
+
+[19:08] Hmm
+
+[19:08] most big winners they start really well and they don't look back how will you know that you have to wait for 3 days you can't interfere you can't even if you have 10% gain on day one
+
+[19:18] Hmm
+
+[19:19] don't get stop the urge of closing it because you don't you are closing a trade which can turn into a big winner
+
+[19:26] Okay
+
+[19:27] You haven’t even given it time to show whether it could be a big winner. When I enter a trade, I see it as a potential big winner, but only two or three out of ten actually turn out that way.
+
+[19:39] Hmm
+
+[19:39] On the other trades, I either take a small loss or give back my gains. I might be up 10% one day and back to breaking even the next. I have to be okay with that.
+
+[19:51] Okay. How long do you typically hold a position?
+
+[19:58] So on an average holding losers will get closed in a day or two because they will not survive 2% stop for many days
+
+[20:05] Right
+
+[20:05] maybe the same day or maybe by next day but if some winner is there if it a stock which has gone 50% up usually the holding period is two to four weeks within that period on an average sometimes the stock can go for two two months also but if you apply the average the holding period is between two 4 weeks.
+
+[20:24] Do you also set a time limit? If the stock hasn’t made the move you expected within a certain period, do you exit?
+
+[20:30] The stop loss?
+
+[20:30] Yeah.
+
+[20:31] See, because I'm buying with very small stops, they don't survive for 5 days if if
+
+[20:36] Mhm. Mhm.
+
+[20:37] With a 2% stop, it’s rare for a position to stay open for five days without going anywhere. Either the stock hits your stop or it starts moving up and showing the qualities of a winner. If you use a wider stop, you might give the trade a week and then check whether the stock is moving in your favor. That’s when a time limit can help. With the tight stops I use, either the stock hits my stop that same day or the next, or it starts making a strong, explosive move. I don’t end up holding a stock that does nothing for ten days. I’m out much sooner.
+
+[21:23] Could you show us an example on the chart of how you manage a trade, add to your position and exit?
+
+[21:30] So this is one of the examples again this stock had a really high volume.
+
+[21:35] Mhm.
+
+[21:36] Will come in your scan on this day. This day also. Stock is already up some 30, 40% up in the last few days and is making a base right around 20. And if you see here this is your strong start day. There's a gap up opening
+
+[21:52] Right. Mhm.
+
+[21:57] and open and low is also very similar. It started really strong and never touched this area.
+
+[22:02] Right. Mhm.
+
+[22:03] That’s your entry on day one. People often ask me, “How do I pyramid a position?”
+
+[22:09] Mhm.
+
+[22:10] The easiest hack for it is ask yourself that you never had the position.
+
+[22:15] Okay.
+
+[22:17] And ask look at the chart and ask yourself is this still valid? If I never had it, would I still buy here?
+
+[22:23] Right. Mhm.
+
+[22:25] Let’s say I didn’t already own this stock. Is the setup still as good as it was before? The stock is right around the 20-period exponential moving average. It hasn’t made a 50% move yet, so there’s still room for it to rise. The trading range has narrowed considerably. On a shorter time frame, you’ll see a VCP forming.
+
+[22:45] Hmm.
+
+[22:47] Is this a valid setup? Answer is yes. So I will place another like I will put it in my watchlist for tomorrow and if there is a VCP 60 trigger, I'll buy it. The trade happened.
+
+[22:58] Right.
+
+[22:59] So I have one more entry here.
+
+[23:00] Hmm.
+
+[23:01] People get stuck on the question, “I already own this stock. Should I buy more?” Forget that you own it. Look at the chart objectively and ask, “Is the setup valid? If I hadn’t already bought the stock, would I open a position today?” If the answer is a resounding yes, put it on your watchlist and give it priority over a new stock.
+
+[23:21] Hmm.
+
+[23:22] Management becomes easier because you have one less stock to manage
+
+[23:25] Right.
+
+[23:26] and you can allocate and position yourself very well. And this stock has the third advantage which nobody or maybe you are missing out on that this stock has fought market. It has if the market is markets are bad, this stock has fought and shown strength for these many days.
+
+[23:42] Right.
+
+[23:43] Then you buy the same stock and
+
+[23:47] Okay. [clears throat]
+
+[23:48] and again you have strong start also again.
+
+[23:51] Hmm.
+
+[23:51] Maybe another third entry on this day.
+
+[23:55] Right. So second entry would be somewhere around here and
+
+[24:01] Second somewhere here one and you have third entry.
+
+[24:05] Right.
+
+[24:07] And this way you got three allocations in the same stock and now the stock is
+
+[24:13] 51
+
+[24:14] 50% the upside that we normally get in Indian market.
+
+[24:18] Right. So would you like exit all your positions after a 50% move or how do you
+
+[24:24] So how do you manage is like I said, it's a do not try catch 50% you have to start exiting your position when you're in the upper range. The upper range is when you're already in the 40s.
+
+[24:36] Right.
+
+[24:37] If you buy here, you can’t expect another 50% move from this point.
+
+[24:40] Hmm makes sense.
+
+[24:42] Market does not know that you have a position. It will give you 50% from the last swing.
+
+[24:46] Hmm
+
+[24:48] Already this position is giving you bigger profit than this one. So you have you have to know that the stock has done this much. Does not matter where you entered. If it is already in the 40s, start selling aggressively. Let's say I have three positions here. The stock is already it's let's say 11:00 a.m. The stock is somewhere here.
+
+[25:07] Hmm
+
+[25:08] It has already done it has already done let's say 38% you know that in 40s is only 2% away. Place your bids 70, 80% allocation sell
+
+[25:22] Hmm
+
+[25:23] and do not try to wait like catch the last 50% because for that 5% you may lose this entire move. And I've seen people freeze that I will not sell, I will wait for 50%
+
+[25:34] Okay
+
+[25:34] So start exiting. Exit uh like peeling off in this 40s and 50s and you leave the last 25% 30% and try to trail it, trail it.
+
+[25:46] Hmm
+
+[25:46] Uh how do you trail? When the stock is already in the 40s, I cannot trail it with 20EMA because
+
+[25:53] Hmm
+
+[25:54] the downside is really high. Like from here
+
+[25:58] Right
+
+[25:59] it's 900 and stop loss is sign. If I'm trailing it with 20 EMA, the stop loss is 750. Does not make any
+
+[26:07] Hmm
+
+[26:08] sense to uh trail it from here. Then you start trailing it with a smaller moving average, maybe a five because five will be very close to this
+
+[26:17] Okay Hmm
+
+[26:18] and try your luck on the last 20%
+
+[26:21] Okay
+
+[26:22] and if it goes up in like 60s, let's say now it's already in the upper range, selling whatever you are left with.
+
+[26:38] So do you like exit your first position? You don't exit your first position after multiple entries, right? You like wait for 40% move and then you start
+
+[26:46] Whenever I buy a stock, I go in thinking, “This could be my 50% move.”
+
+[26:50] It could go up 50%. Hmm.
+
+[26:51] If I don’t give this position three days…
+
+[26:54] Hmm. Hmm.
+
+[26:55] …I’m already out of the trade here.
+
+[26:56] Right.
+
+[26:56] I'm never making big
+
+[26:58] Hmm.
+
+[26:58] rewards and then the objective of less effort, more reward fails. Then I need more trades.
+
+[27:04] So but I want to understand do you also like will like will you change your invalidation of the first trade to your second trade?
+
+[27:11] Yeah, as it progresses higher, it made a base and it broke out from here, I'll bring my stop loss
+
+[27:16] Hmm.
+
+[27:17] to here. First entry is free. So basically you're buying and you added one more position but your first position is free.
+
+[27:25] Yeah.
+
+[27:26] So your portfolio risk is not going up.
+
+[27:28] Hmm. True.
+
+[27:28] You you're allocating but without risking anything.
+
+[27:32] We’ve seen how you’d enter and exit a trade in one stock. If several stocks in your portfolio have similar setups, how do you decide how much capital to allocate to each?
+
+[27:43] See, if you really want to uh stay away from FOMO
+
+[27:48] Hmm.
+
+[27:49] then do not have more than five, six names for tomorrow in your list.
+
+[27:53] Okay. Hmm.
+
+[27:54] Because there's no point adding 20 names because even in when you add 20, you will you will get if the 21st move goes out, you will have FOMO. Have a limited universe. Management becomes easier. Out of those five names, which one will I go for? The one that breaks out first.
+
+[28:11] Okay.
+
+[28:12] If I have five names and uh X name broke out first, I will take that. And if I have risk appetite for one more trade and second is also breaking out, so whatever breaks out the second time, I will take that trade.
+
+[28:26] Hmm. Okay. How many like, you know, do you have a maximum cap on how many open positions you have like running at one time?
+
+[28:33] See, small
+
+[28:34] can get easily allocated with four, five positions.
+
+[28:36] Okay.
+
+[28:37] Which means 15, 20% allocation in one name. You have learned this like you learned how to spot stocks, you learned how to uh make a watchlist and now you're trying I'm assuming you have you have fair knowledge of it. You want to now start making some decent money. Then the allocation that you need to aim a small account is 15, 20% minimum. And if a stock breaks out like this, like you can do the math, if you have a 40% breakout and a 20% allocation, you get a 8% impact on your portfolio.
+
+[29:09] Hm.
+
+[29:09] The downside is also the same like if you get a stop loss hit, you can lose half percent, 1% but that's that's how you start and you can easily uh like manage a small portfolio. I aim for a 20% allocation when I'm doing it.
+
+[29:25] Right.
+
+[29:25] And uh smaller can go little higher also. It might it might sound uh like against all the advices that we get that we should not allocate 25, 30% but if your risk management is very strong, like I said, I'm assuming that now you understood this game. You are cutting your losses at your stop losses. You're not breaking that rule. Then
+
+[29:46] Hm.
+
+[29:47] go 20 25% allocations and then you can get an impact like this.
+
+[29:51] In a bull market, lots of stocks can break out at the same time, so you might see this setup quite often. What if the overall market is weak? Would you still use this system in a bear market? If so, what would you change?
+
+[30:13] See, when the markets are bad, number of opportunities go way less. That's a sign that markets are bad. You don't have to really go and
+
+[30:20] Hm. Right.
+
+[30:21] watch the definition of bad market, your number of setups go uh really less. Uh and magnitude of the moves will also go smaller. Best is to not trade when things are bad. How do you define a bad market is look at are we above is the index about 20 EMA SMA or below it and how many setups are there how many is your watchlist growing or not growing? That's the sign of a good and bad market.
+
+[30:48] Hm.
+
+[30:48] Will I trade differently? No, I would rather reduce my capital
+
+[30:53] Okay.
+
+[30:54] If I normally trade with ₹500,000, I’ll cut that to ₹100,000 or ₹200,000 and trade smaller positions. Then I’ll look for more setups to appear.
+
+[31:02] Hm.
+
+[31:03] conditions are improving, we are above 20 SMA.
+
+[31:06] Hm.
+
+[31:07] My past trades have also done well. That's the sign that things are changing and now I will go to my main account here regular capital.
+
+[31:16] Regular capital. Cool. Um but like, you know, if there's if we're in a bear market or if you [snorts] say like get many stop losses hit at once or like continuous um stop losses hit on your trades, how do you go about that? Does it affect your psychology overall or you know, how do you manage to you change your system?
+
+[31:35] Of course. When you’re on a losing streak, the first thing is to stop the bleeding. Cut your position size. If you’re trading with ₹500,000, scale back to ₹250,000.
+
+[31:45] Hm.
+
+[31:46] Take few more trades with that. If you still not doing well, you need a break like complete break where you're not looking at the market, you just close it for a month or two and then analyze your trades.
+
+[31:58] Okay.
+
+[31:58] See what went wrong, whether you are uh doing revenge trading, you're not following your system.
+
+[32:03] Hm.
+
+[32:03] You have rules but you never followed them. Then you can't blame the market. It's you.
+
+[32:08] Right.
+
+[32:09] And it's always you. 99% it's always you. If markets are bad and if you're still trading your the same size, it's you. You decided not to cut it.
+
+[32:17] Hm. So what is your like personally, what are the rules that you follow when it comes to like let's say maximum drawdown [clears throat] or you know, consecutive number of losses that you face after which you decide can I now you have to cut down your position size.
+
+[32:32] So what I do is let's say I set a budget of 5% a month.
+
+[32:35] Hm.
+
+[32:35] If I'm down two and a half percent already,
+
+[32:37] Okay.
+
+[32:38] then the rest of the month I will play on a smaller account, smaller capital. If I reach 5% limit, the month is over for me.
+
+[32:45] Okay. Mhm. Mhm.
+
+[32:46] So you can set rules like this. You can maybe create 10 trades. If you're lost 10 trades in a row, then you need to stop trading for the for that month or for whatever two weeks break.
+
+[32:57] Mhm.
+
+[32:57] So without these rules, you don't stop the bleeding. You don't slow down the drawdown. And if your drawdown is gone out or I mean if your losses are out of your hands, the next bull run is you're only going to
+
+[33:07] Right.
+
+[33:08] uh recover from it, if at all.
+
+[33:10] Mhm. Lastly, [clears throat] I want to understand one more thing um considering all, you know, the ease we have with automating strategies right now and you know the use of AI in trading. Have you also personally thought about that or um you know just try to properly automate your strategy?
+
+[33:27] Mhm. To be honest, not really, because what I follow is you don't get trades every day. I trade less.
+
+[33:35] Mhm. Mhm.
+
+[33:36] Uh and uh when you like set up automation, if you want to set up for a strong start, yes, you can automate it, but there is a lot of for me personally, the feeling, the intuition is a lot of involved here and I can sense it because of I've done it for like long time. I can sense it. The conditions are changing.
+
+[33:57] Right. Mhm.
+
+[33:58] And I don't know how to how do you really automate changing conditions? Maybe yes, you can you have breath breath screens. You can see with number of stocks are going down. If but maybe if you want to ask if if this system is systematic, like if this whole trading method is systematic,
+
+[34:13] Mhm.
+
+[34:13] it is systematic. Automation is like putting it on uh like some tool where it take trades on on its own. That I'm not uh thinking about it and I don't want to do it because I have very little effort involved here and that effort will also go into automation.
+
+[34:31] Mhm. But
+
+[34:31] But yes, it is a systematic system where you have rules and yes, you can somebody who has all the knowledge, who can try automating it, but personally I I'm not thinking to do it.
+
+[34:40] You prefer, you know, to
+
+[34:41] have your intuition.
+
+[34:42] Yeah, gut feeling, yes.
+
+[34:43] I hope today’s video gave you a clear, detailed roadmap for getting started with swing trading. If you enjoyed it, don’t forget to like, share and subscribe. See you in the next one.
+
+[35:03] Investments in securities market are subject to market risks. Read all the related documents carefully before investing. Please read the risk disclosure documents carefully before investing in equity shares, derivatives, mutual fund and or other instruments traded on the stock exchanges.
